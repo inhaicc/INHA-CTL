@@ -4,26 +4,40 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>INHA CTL | 인하대학교 교수학습개발센터</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
   <style>
     :root {
-      --primary: #005bac;
-      --primary-dark: #003e78;
-      --accent: #00a0e9;
-      --bg: #f6f8fb;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --radius: 14px;
+      /* Inha University Brand Palette */
+      --inha-navy: #002b5c;
+      --inha-blue: #005bac;
+      --inha-sky: #00a0e9;
+      --inha-ice: #eef5fc;
+      --inha-gold: #c9a227; /* 포인트용 절제된 골드 */
+
+      /* Neutral Modern UI */
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --muted: #94a3b8;
+      --border: #e2e8f0;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 32px rgba(0, 43, 92, 0.08);
+      --shadow-lg: 0 20px 50px rgba(0, 43, 92, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
       color: var(--text);
       background: var(--bg);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
     button, input, textarea, select { font: inherit; }
@@ -33,691 +47,82 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.7);
     }
     .nav-wrap {
-      max-width: 1160px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
     .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-weight: 800;
-      font-size: 1.05rem;
-      color: var(--primary);
       letter-spacing: -0.02em;
     }
-    .logo span { color: var(--text); font-weight: 600; font-size: 0.85rem; margin-left: 6px; }
-    nav { display: flex; gap: 20px; align-items: center; }
-    nav a { font-size: 0.92rem; font-weight: 600; color: #374151; }
-    nav a:hover { color: var(--primary); }
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--inha-navy), var(--inha-blue));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      font-weight: 900;
+      box-shadow: 0 6px 14px rgba(0, 91, 172, 0.25);
+    }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .logo-text strong { font-size: 1rem; color: var(--inha-navy); }
+    .logo-text span { font-size: 0.72rem; font-weight: 600; color: var(--text-sub); }
+
+    nav { display: flex; gap: 28px; align-items: center; }
+    nav a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      transition: color 0.15s ease;
+    }
+    nav a:hover { color: var(--inha-blue); }
+
     .btn-my {
-      background: var(--primary);
-      color: #fff !important;
-      padding: 7px 14px;
+      background: var(--inha-navy);
+      color: #fff;
+      padding: 8px 16px;
       border-radius: 999px;
       font-size: 0.85rem;
+      font-weight: 600;
       border: none;
       cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
     }
+    .btn-my:hover { background: var(--inha-blue); transform: translateY(-1px); }
+
     .menu-btn {
       display: none;
-      background: none;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 10px;
+      border-radius: 10px;
+      padding: 6px 11px;
       cursor: pointer;
+      font-size: 1.1rem;
     }
 
-    /* Hero */
+    /* Hero Section */
+    .hero-wrap {
+      max-width: 1200px;
+      margin: 24px auto 0;
+      padding: 0 24px;
+    }
     .hero {
-      background: linear-gradient(135deg, #003e78 0%, #005bac 60%, #0082c8 100%);
-      color: #fff;
-      padding: 84px 20px;
-    }
-    .hero-inner {
-      max-width: 1160px;
-      margin: 0 auto;
-    }
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      background: rgba(255,255,255,0.16);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-    }
-    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; margin-bottom: 14px; }
-    .hero p { font-size: 1.05rem; opacity: 0.9; max-width: 560px; margin-bottom: 28px; }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 20px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-      border: none;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-white { background: #fff; color: var(--primary-dark); }
-    .btn-outline-white { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.5); }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-ghost { background: #eef2f7; color: var(--text); }
-
-    /* Sections */
-    section { max-width: 1160px; margin: 0 auto; padding: 64px 20px; }
-    .section-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 24px;
-      flex-wrap: wrap;
-    }
-    .section-kicker {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--primary);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .section-head h2 { font-size: 1.65rem; letter-spacing: -0.02em; }
-
-    /* Two-column Notice / Program */
-    .split-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 20px;
-    }
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-    }
-    .notice-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 0;
-      border-bottom: 1px solid var(--border);
-      cursor: pointer;
-    }
-    .notice-item:last-child { border-bottom: none; }
-    .notice-item:hover .notice-title { color: var(--primary); }
-    .notice-title { font-weight: 600; font-size: 0.94rem; }
-    .notice-date { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
-    .badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: #e6f2fc;
-      color: var(--primary);
-      margin-right: 6px;
-    }
-    .badge.open { background: #dcfce7; color: #166534; }
-    .badge.soon { background: #fef3c7; color: #92400e; }
-
-    .filter-bar { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-    .chip {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    .program-list { display: grid; gap: 12px; }
-    .program-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      background: #fafcff;
-    }
-    .program-card h3 { font-size: 0.98rem; margin: 4px 0; }
-    .program-meta { font-size: 0.82rem; color: var(--muted); }
-
-    /* Cards Grid */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-    .card:hover { border-color: var(--primary); transform: translateY(-2px); }
-    .card-num { font-size: 0.78rem; font-weight: 800; color: var(--accent); }
-    .card h3 { font-size: 1.08rem; margin-top: 6px; }
-    .card p { font-size: 0.9rem; color: var(--muted); margin-top: 6px; }
-    .card-link {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--primary);
-      background: none;
-      border: none;
-      padding: 0;
-      text-align: left;
-      cursor: pointer;
-    }
-
-    /* Footer */
-    footer {
-      background: #111827;
-      color: #d1d5db;
-      padding: 36px 20px;
-      margin-top: 40px;
-    }
-    .footer-inner {
-      max-width: 1160px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(17,24,39,0.55);
-      z-index: 200;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: #fff;
-      width: 100%;
-      max-width: 520px;
-      border-radius: 16px;
-      padding: 24px;
-      max-height: 85vh;
-      overflow-y: auto;
-    }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-    .modal-close {
-      background: #f3f4f6;
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
-    .field input, .field textarea, .field select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.92rem;
-    }
-    .poll-option {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 10px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 8px;
-      background: #fff;
-      cursor: pointer;
-    }
-    .poll-bar {
-      height: 8px;
-      background: #e5e7eb;
-      border-radius: 999px;
+      position: relative;
       overflow: hidden;
-      margin-top: 6px;
-    }
-    .poll-fill { height: 100%; background: var(--primary); }
-
-    /* Responsive */
-    @media (max-width: 900px) {
-      .split-grid { grid-template-columns: 1fr; }
-      .cards-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 640px) {
-      .cards-grid { grid-template-columns: 1fr; }
-      nav {
-        display: none;
-        position: absolute;
-        top: 58px;
-        left: 0;
-        right: 0;
-        background: #fff;
-        flex-direction: column;
-        padding: 16px 20px;
-        border-bottom: 1px solid var(--border);
-        align-items: flex-start;
-      }
-      nav.open { display: flex; }
-      .menu-btn { display: inline-block; }
-    }
-  </style>
-</head>
-<body>
-
-<header>
-  <div class="nav-wrap">
-    <a href="#" class="logo">INHA CTL<span>교수학습개발센터</span></a>
-    <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기">☰</button>
-    <nav id="mainNav">
-      <a href="#notice">공지·프로그램</a>
-      <a href="#participation">학생 참여</a>
-      <a href="#support">학습지원</a>
-      <a href="#community">커뮤니티</a>
-      <button class="btn-my" id="myCtlBtn">MY CTL</button>
-    </nav>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="hero-inner">
-    <span class="eyebrow">INHA UNIVERSITY · CTL</span>
-    <h1>배움의 가능성을<br>함께 만들어 갑니다.</h1>
-    <p>교수와 학생의 성장, 더 나은 대학 교육을 위한 시작. 프로그램 신청부터 학습 유형 진단, 학습법 공유까지 바로 경험해 보세요.</p>
-    <div class="hero-actions">
-      <a href="#notice" class="btn btn-white">프로그램 신청하기</a>
-      <a href="#participation" class="btn btn-outline-white">학생 참여 시작하기</a>
-    </div>
-  </div>
-</section>
-
-<section id="notice">
-  <div class="section-head">
-    <div>
-      <div class="section-kicker">NOTICE & PROGRAM</div>
-      <h2>공지사항 및 프로그램 모집</h2>
-    </div>
-  </div>
-
-  <div class="split-grid">
-    <div class="panel">
-      <h3 style="margin-bottom: 10px;">공지사항</h3>
-      <div id="noticeList"></div>
-    </div>
-
-    <div class="panel">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-        <h3>프로그램 모집</h3>
-        <div class="filter-bar" id="programFilters" style="margin-bottom:0;">
-          <button class="chip active" data-filter="all">전체</button>
-          <button class="chip" data-filter="open">모집중</button>
-          <button class="chip" data-filter="soon">예정</button>
-        </div>
-      </div>
-      <div class="program-list" id="programList"></div>
-    </div>
-  </div>
-</section>
-
-<section id="participation">
-  <div class="section-head">
-    <div>
-      <div class="section-kicker">STUDENT PARTICIPATION</div>
-      <h2>학생의 참여가 교육을 바꿉니다</h2>
-    </div>
-  </div>
-
-  <div class="cards-grid">
-    <div class="card">
-      <div>
-        <div class="card-num">01</div>
-        <h3>나의 학습 유형 찾기</h3>
-        <p>간단한 3문항 진단으로 나에게 맞는 학습 전략을 확인하세요.</p>
-      </div>
-      <button class="card-link" onclick="openQuizModal()">시작하기 →</button>
-    </div>
-
-    <div class="card">
-      <div>
-        <div class="card-num">02</div>
-        <h3>학습법 공유</h3>
-        <p>나만의 공부 노하우를 작성하고 다른 학생들의 팁을 살펴보세요.</p>
-      </div>
-      <button class="card-link" onclick="openTipModal()">공유하기 →</button>
-    </div>
-
-    <div class="card">
-      <div>
-        <div class="card-num">03</div>
-        <h3>학생 투표 및 설문</h3>
-        <p>다음 학기 CTL 워크숍 주제에 직접 투표하세요.</p>
-      </div>
-      <button class="card-link" onclick="openPollModal()">참여하기 →</button>
-    </div>
-  </div>
-</section>
-
-<section id="support">
-  <div class="section-head">
-    <div>
-      <div class="section-kicker">LEARNING SUPPORT</div>
-      <h2>학습지원 프로그램</h2>
-    </div>
-  </div>
-  <div class="cards-grid">
-    <div class="card">
-      <div>
-        <div class="card-num">PROGRAM</div>
-        <h3>학습 역량 워크숍</h3>
-        <p>시간관리, 리포트 작성, AI 활용 학습법 특강을 운영합니다.</p>
-      </div>
-      <a href="#notice" class="card-link">모집 일정 보기 →</a>
-    </div>
-    <div class="card">
-      <div>
-        <div class="card-num">COMMUNITY</div>
-        <h3>학습공동체</h3>
-        <p>팀을 구성해 함께 목표를 세우고 성장하는 동료 학습 활동입니다.</p>
-      </div>
-      <a href="#notice" class="card-link">신청하기 →</a>
-    </div>
-    <div class="card">
-      <div>
-        <div class="card-num">COACHING</div>
-        <h3>1:1 학습 코칭</h3>
-        <p>전문 코치와 현재 학습 습관을 진단하고 맞춤 계획을 세웁니다.</p>
-      </div>
-      <a href="#notice" class="card-link">예약 안내 →</a>
-    </div>
-  </div>
-</section>
-
-<section id="community">
-  <div class="section-head">
-    <div>
-      <div class="section-kicker">COMMUNITY</div>
-      <h2>공유된 학습법</h2>
-    </div>
-    <button class="btn btn-primary" onclick="openTipModal()">+ 학습법 작성</button>
-  </div>
-  <div class="cards-grid" id="tipList"></div>
-</section>
-
-<footer>
-  <div class="footer-inner">
-    <div><strong>INHA CTL</strong> · 인하대학교 교수학습개발센터</div>
-    <div>© 2026 INHA CTL. All Rights Reserved.</div>
-  </div>
-</footer>
-
-<!-- Modal -->
-<div class="modal-backdrop" id="modalBackdrop">
-  <div class="modal" role="dialog" aria-modal="true">
-    <div class="modal-head">
-      <h3 id="modalTitle">알림</h3>
-      <button class="modal-close" id="modalClose" aria-label="닫기">×</button>
-    </div>
-    <div id="modalBody"></div>
-  </div>
-</div>
-
-<script>
-  // 1. 샘플 데이터 (나중에 JSON 파일 fetch로 교체 가능)
-  const notices = [
-    { id: 1, tag: "중요", title: "2026-2학기 학습공동체 팀 모집 안내", date: "2026.12.28", body: "최소 3인~최대 5인으로 팀을 구성하여 신청할 수 있습니다. 활동 지원금과 우수 팀 시상이 제공됩니다." },
-    { id: 2, tag: "안내", title: "기말고사 대비 1:1 학습 코칭 예약 오픈", date: "2026.12.20", body: "MY CTL 또는 프로그램 모집 영역에서 원하는 시간대를 신청해 주세요." },
-    { id: 3, tag: "행사", title: "AI 리터러시 & 리포트 작성법 특강", date: "2026.12.15", body: "생성형 AI를 학습에 효과적으로 활용하고 윤리적 인용 방법을 익히는 실습형 특강입니다." }
-  ];
-
-  const programs = [
-    { id: "p1", status: "open", category: "학습공동체", title: "인하 스터디 메이트", period: "상시 모집 · 선착순" },
-    { id: "p2", status: "open", category: "코칭", title: "1:1 맞춤형 학습 코칭", period: "2026.12.20 ~ 2027.01.10" },
-    { id: "p3", status: "soon", category: "워크숍", title: "생성형 AI 활용 학습 전략", period: "2027.01.15 오픈 예정" }
-  ];
-
-  // localStorage 상태
-  const getApplied = () => JSON.parse(localStorage.getItem("ctl_applied") || "[]");
-  const setApplied = (arr) => localStorage.setItem("ctl_applied", JSON.stringify(arr));
-
-  const getTips = () => JSON.parse(localStorage.getItem("ctl_tips") || JSON.stringify([
-    { author: "컴공 23", title: "25분 집중 + 5분 복습 루틴", content: "포모도로 후 5분 동안 백지에 방금 배운 키워드 3개만 적어보면 기억이 훨씬 오래 갑니다." },
-    { author: "경영 24", title: "강의안 질문형 목차 정리", content: "소제목을 질문으로 바꾸고 답을 채우는 식으로 정리하면 시험 대비가 빨라집니다." }
-  ]));
-  const setTips = (arr) => localStorage.setItem("ctl_tips", JSON.stringify(arr));
-
-  const getPoll = () => JSON.parse(localStorage.getItem("ctl_poll") || JSON.stringify({
-    voted: false,
-    options: [
-      { label: "AI 프롬프트 & 리포트 작성법", votes: 18 },
-      { label: "전공 시험 대비 암기·인출 전략", votes: 14 },
-      { label: "시간관리 및 번아웃 예방", votes: 9 }
-    ]
-  }));
-  const setPoll = (data) => localStorage.setItem("ctl_poll", JSON.stringify(data));
-
-  // 2. 렌더링 함수
-  function renderNotices() {
-    const el = document.getElementById("noticeList");
-    el.innerHTML = notices.map(n => `
-      <div class="notice-item" onclick="openNotice(${n.id})">
-        <div>
-          <span class="badge">${n.tag}</span>
-          <span class="notice-title">${n.title}</span>
-        </div>
-        <span class="notice-date">${n.date}</span>
-      </div>
-    `).join("");
-  }
-
-  let currentFilter = "all";
-  function renderPrograms() {
-    const el = document.getElementById("programList");
-    const applied = getApplied();
-    const list = programs.filter(p => currentFilter === "all" || p.status === currentFilter);
-    el.innerHTML = list.map(p => {
-      const isApplied = applied.includes(p.id);
-      const badgeClass = p.status === "open" ? "open" : "soon";
-      const badgeText = p.status === "open" ? "모집중" : "예정";
-      return `
-        <div class="program-card">
-          <div>
-            <span class="badge ${badgeClass}">${badgeText}</span>
-            <span style="font-size:0.78rem;color:var(--muted);">${p.category}</span>
-            <h3>${p.title}</h3>
-            <div class="program-meta">${p.period}</div>
-          </div>
-          <button class="btn ${isApplied ? "btn-ghost" : "btn-primary"}"
-            onclick="toggleApply('${p.id}')"
-            ${p.status === "soon" ? "disabled style='opacity:0.5;cursor:not-allowed;'" : ""}>
-            ${p.status === "soon" ? "오픈 예정" : isApplied ? "신청 완료" : "신청하기"}
-          </button>
-        </div>
-      `;
-    }).join("");
-  }
-
-  function renderTips() {
-    const el = document.getElementById("tipList");
-    const tips = getTips();
-    el.innerHTML = tips.map(t => `
-      <div class="card">
-        <div>
-          <div class="card-num">${t.author}</div>
-          <h3>${t.title}</h3>
-          <p>${t.content}</p>
-        </div>
-      </div>
-    `).join("");
-  }
-
-  // 3. 인터랙션
-  function toggleApply(id) {
-    let applied = getApplied();
-    if (applied.includes(id)) {
-      applied = applied.filter(x => x !== id);
-    } else {
-      applied.push(id);
-    }
-    setApplied(applied);
-    renderPrograms();
-  }
-
-  function openModal(title, html) {
-    document.getElementById("modalTitle").textContent = title;
-    document.getElementById("modalBody").innerHTML = html;
-    document.getElementById("modalBackdrop").classList.add("open");
-  }
-  function closeModal() {
-    document.getElementById("modalBackdrop").classList.remove("open");
-  }
-
-  function openNotice(id) {
-    const n = notices.find(x => x.id === id);
-    openModal(n.title, `<p style="font-size:0.85rem;color:var(--muted);margin-bottom:12px;">${n.date} · ${n.tag}</p><p>${n.body}</p>`);
-  }
-
-  function openQuizModal() {
-    openModal("나의 학습 유형 찾기", `
-      <form id="quizForm">
-        <div class="field">
-          <label>1. 새로운 내용을 공부할 때 편한 방식은?</label>
-          <select name="q1">
-            <option value="visual">도식·표·영상으로 정리한다</option>
-            <option value="practice">문제를 직접 풀거나 손으로 써본다</option>
-            <option value="social">친구에게 설명하거나 토론한다</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>2. 시험 기간에 가장 먼저 하는 일은?</label>
-          <select name="q2">
-            <option value="visual">전체 목차와 마인드맵 그리기</option>
-            <option value="practice">기출문제·예제부터 풀어보기</option>
-            <option value="social">스터디원들과 범위 나누어 정리하기</option>
-          </select>
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">결과 보기</button>
-      </form>
-      <div id="quizResult" style="margin-top:16px;"></div>
-    `);
-    document.getElementById("quizForm").onsubmit = (e) => {
-      e.preventDefault();
-      const val = e.target.q1.value;
-      const map = {
-        visual: "시각적 구조화 유형 — 마인드맵과 개념 비교표를 활용하면 효율이 높습니다.",
-        practice: "실전 인출 유형 — 백지 복습과 문제 풀이 비중을 높여 보세요.",
-        social: "협력 설명 유형 — 학습공동체에서 서로 설명해 주는 방식이 잘 맞습니다."
-      };
-      document.getElementById("quizResult").innerHTML = `<div style="padding:12px;background:#eef6ff;border-radius:10px;font-weight:600;color:var(--primary-dark);">${map[val]}</div>`;
-    };
-  }
-
-  function openTipModal() {
-    openModal("학습법 공유하기", `
-      <form id="tipForm">
-        <div class="field"><label>작성자 (예: 경영 24)</label><input name="author" required placeholder="학과/학번 또는 닉네임" /></div>
-        <div class="field"><label>제목</label><input name="title" required placeholder="나만의 공부 노하우 제목" /></div>
-        <div class="field"><label>내용</label><textarea name="content" rows="3" required placeholder="구체적인 방법을 적어주세요."></textarea></div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">등록하기</button>
-      </form>
-    `);
-    document.getElementById("tipForm").onsubmit = (e) => {
-      e.preventDefault();
-      const tips = getTips();
-      tips.unshift({
-        author: e.target.author.value.trim(),
-        title: e.target.title.value.trim(),
-        content: e.target.content.value.trim()
-      });
-      setTips(tips);
-      renderTips();
-      closeModal();
-    };
-  }
-
-  function openPollModal() {
-    const poll = getPoll();
-    const total = poll.options.reduce((s, o) => s + o.votes, 0) || 1;
-    const html = poll.options.map((o, i) => {
-      const pct = Math.round((o.votes / total) * 100);
-      return `
-        <button class="poll-option" onclick="votePoll(${i})" ${poll.voted ? "disabled" : ""}>
-          <div style="display:flex;justify-content:space-between;">
-            <span>${o.label}</span>
-            <strong>${poll.voted ? pct + "%" : "투표"}</strong>
-          </div>
-          ${poll.voted ? `<div class="poll-bar"><div class="poll-fill" style="width:${pct}%"></div></div>` : ""}
-        </button>
-      `;
-    }).join("");
-    openModal("다음 학기 워크숍 주제 투표", html + (poll.voted ? `<p style="font-size:0.84rem;color:var(--muted);margin-top:8px;">투표가 완료되었습니다. (총 ${total}표)</p>` : ""));
-  }
-
-  function votePoll(index) {
-    const poll = getPoll();
-    if (poll.voted) return;
-    poll.options[index].votes += 1;
-    poll.voted = true;
-    setPoll(poll);
-    openPollModal();
-  }
-
-  // 이벤트 바인딩
-  document.getElementById("modalClose").onclick = closeModal;
-  document.getElementById("modalBackdrop").onclick = (e) => { if (e.target.id === "modalBackdrop") closeModal(); };
-  document.getElementById("menuBtn").onclick = () => document.getElementById("mainNav").classList.toggle("open");
-  document.getElementById("myCtlBtn").onclick = () => {
-    const applied = getApplied();
-    const list = programs.filter(p => applied.includes(p.id));
-    openModal("MY CTL · 신청 내역", list.length
-      ? list.map(p => `<div style="padding:10px 0;border-bottom:1px solid var(--border);"><strong>${p.title}</strong><div style="font-size:0.82rem;color:var(--muted);">${p.period}</div></div>`).join("")
-      : `<p style="color:var(--muted);">아직 신청한 프로그램이 없습니다.</p>`);
-  };
-  document.querySelectorAll("#programFilters .chip").forEach(btn => {
-    btn.onclick = () => {
-      document.querySelectorAll("#programFilters .chip").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentFilter = btn.dataset.filter;
-      renderPrograms();
-    };
-  });
-
-  // 초기 실행
-  renderNotices();
-  renderPrograms();
-  renderTips();
-</script>
-</body>
-</html>
+      border
