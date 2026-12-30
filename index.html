@@ -14,6 +14,7 @@
       --text: #1c2430;
       --muted: #64748b;
       --line: #e2e8f0;
+      --danger: #dc2626;
       --radius: 12px;
     }
 
@@ -43,41 +44,33 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
     }
     .brand {
       display: flex;
       flex-direction: column;
       line-height: 1.15;
       cursor: pointer;
+      white-space: nowrap;
     }
-    .brand strong { font-size: 1rem; font-weight: 800; color: var(--primary-dark); letter-spacing: 0.02em; }
+    .brand strong { font-size: 0.98rem; font-weight: 800; color: var(--primary-dark); letter-spacing: 0.02em; }
     .brand span { font-size: 0.72rem; color: var(--muted); }
 
-    .gnb { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .gnb { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
     .gnb button {
       background: none;
       border: none;
-      padding: 8px 11px;
+      padding: 8px 10px;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: #334155;
       cursor: pointer;
+      white-space: nowrap;
     }
-    .gnb button:hover, .gnb button.active {
-      background: #eef5fb;
-      color: var(--primary);
-    }
-    .gnb .my-btn {
-      background: var(--primary);
-      color: #fff;
-      margin-left: 4px;
-    }
-    .gnb .my-btn:hover, .gnb .my-btn.active {
-      background: var(--primary-dark);
-      color: #fff;
-    }
+    .gnb button:hover, .gnb button.active { background: #eef5fb; color: var(--primary); }
+    .gnb .my-btn { background: var(--primary); color: #fff; margin-left: 4px; }
+    .gnb .my-btn:hover, .gnb .my-btn.active { background: var(--primary-dark); color: #fff; }
 
     .hamburger {
       display: none;
@@ -91,17 +84,17 @@
 
     /* Layout */
     .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-    .section { padding: 56px 0; }
+    .section { padding: 52px 0; }
     .section-head {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       flex-wrap: wrap;
     }
     .kicker { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; }
-    .section-head h2 { font-size: 1.65rem; color: var(--primary-dark); }
+    .section-head h2 { font-size: 1.6rem; color: var(--primary-dark); }
     .more-link {
       background: none;
       border: none;
@@ -111,11 +104,13 @@
       cursor: pointer;
     }
 
-    /* Hero (Original feel) */
+    /* Hero Slider */
     .hero {
       background: linear-gradient(120deg, #07365f 0%, #0b4f8a 65%, #0d6bb8 100%);
       color: #fff;
-      padding: 76px 0;
+      padding: 72px 0;
+      position: relative;
+      overflow: hidden;
     }
     .hero-grid {
       display: flex;
@@ -125,11 +120,28 @@
       flex-wrap: wrap;
     }
     .hero-eyebrow { font-size: 0.8rem; letter-spacing: 0.1em; opacity: 0.85; margin-bottom: 12px; font-weight: 700; }
-    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.2; margin-bottom: 14px; }
     .hero p { font-size: 1.02rem; opacity: 0.92; max-width: 580px; margin-bottom: 26px; }
     .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .hero-pager { font-size: 0.85rem; opacity: 0.8; font-weight: 700; }
+    .hero-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .hero-nav-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      cursor: pointer;
+    }
+    .hero-nav-btn:hover { background: rgba(255,255,255,0.25); }
 
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -146,10 +158,14 @@
     .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.6); }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-soft { background: #e2e8f0; color: var(--text); }
-    .btn-sm { padding: 7px 13px; font-size: 0.82rem; }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+    .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
 
-    /* Notice & Program */
+    /* Grids & Cards */
     .split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .box {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -180,11 +196,8 @@
     }
     .tag.open { background: #dcfce7; color: #166534; }
     .tag.soon { background: #fef3c7; color: #92400e; }
+    .tag.done { background: #e2e8f0; color: #475569; }
 
-    /* Quick Service & Participation */
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -201,33 +214,23 @@
     .card-num { font-size: 0.78rem; font-weight: 800; color: var(--accent); }
     .card h3 { font-size: 1.06rem; margin-top: 4px; color: var(--primary-dark); }
     .card p { font-size: 0.88rem; color: var(--muted); margin-top: 6px; }
-    .card-cta { font-size: 0.86rem; font-weight: 700; color: var(--primary); }
+    .card-cta { font-size: 0.86rem; font-weight: 700; color: var(--primary); display:flex; justify-content:space-between; align-items:center; }
 
-    /* Banner Band */
-    .band {
-      background: #fff;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    .band-quote {
-      font-size: 0.85rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: var(--primary);
-      margin-top: 10px;
-    }
+    /* Progress bar */
+    .bar { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .bar > div { height: 100%; background: var(--primary); transition: width 0.25s ease; }
+
+    /* Band */
+    .band { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .band-quote { font-size: 0.85rem; font-weight: 800; letter-spacing: 0.08em; color: var(--primary); margin-top: 10px; }
 
     /* Subpage Header */
-    .sub-hero {
-      background: var(--primary-dark);
-      color: #fff;
-      padding: 40px 0;
-    }
+    .sub-hero { background: var(--primary-dark); color: #fff; padding: 38px 0; }
     .breadcrumb { font-size: 0.82rem; opacity: 0.8; margin-bottom: 10px; }
     .breadcrumb button { background: none; border: none; color: #fff; text-decoration: underline; cursor: pointer; }
 
     /* Forms & Controls */
-    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
     .chip {
       padding: 6px 13px;
       border-radius: 999px;
@@ -254,16 +257,18 @@
       background: #fff;
       cursor: pointer;
     }
-    .bar { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 8px; }
-    .bar > div { height: 100%; background: var(--primary); }
+    .stat-tile {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+    .stat-tile strong { display: block; font-size: 1.5rem; color: var(--primary-dark); }
+    .stat-tile span { font-size: 0.8rem; color: var(--muted); }
 
     /* Footer */
-    .site-footer {
-      background: #111827;
-      color: #cbd5e1;
-      padding: 36px 0;
-      margin-top: 64px;
-    }
+    .site-footer { background: #111827; color: #cbd5e1; padding: 36px 0; margin-top: 64px; }
     .footer-inner {
       display: flex;
       justify-content: space-between;
@@ -334,6 +339,7 @@
       <button data-route="participation" onclick="navigate('participation')">학생 참여</button>
       <button data-route="community" onclick="navigate('community')">커뮤니티</button>
       <button data-route="news" onclick="navigate('news')">소식 및 안내</button>
+      <button data-route="search" onclick="navigate('search')">검색</button>
       <button class="my-btn" data-route="myctl" onclick="navigate('myctl')">MY CTL</button>
     </nav>
   </div>
@@ -357,30 +363,54 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  const DB_KEY = "inha_ctl_db_v1";
+  const DB_KEY = "inha_ctl_db_v2";
+
+  const slides = [
+    {
+      eyebrow: "INHA UNIVERSITY · CTL",
+      title: "배움의 가능성을<br>함께 만들어 갑니다.",
+      desc: "교수와 학생의 성장, 더 나은 대학 교육을 위한 시작.",
+      cta1: ["학습지원 알아보기", "learning"],
+      cta2: ["CTL 소개", "about"]
+    },
+    {
+      eyebrow: "STUDY COMMUNITY",
+      title: "함께 공부할 때<br>더 멀리 나아갑니다.",
+      desc: "전공·교양 학습공동체 신청과 1:1 학습 코칭을 지금 바로 확인하세요.",
+      cta1: ["프로그램 모집 보기", "learning"],
+      cta2: ["나의 학습 유형 찾기", "quiz"]
+    },
+    {
+      eyebrow: "STUDENT PARTICIPATION",
+      title: "학생의 아이디어가<br>수업을 바꿉니다.",
+      desc: "학습법 공유, 아이디어 제안, 워크숍 주제 투표에 참여해 주세요.",
+      cta1: ["학생 참여 허브", "participation"],
+      cta2: ["투표 참여하기", "polls"]
+    }
+  ];
 
   const defaultDB = {
     notices: [
-      { id: "n1", tag: "중요", date: "2026.12.28", title: "2026-2학기 학습공동체 팀 모집 안내", body: "3~5인 팀을 구성하여 신청할 수 있습니다. 활동 지원금과 우수 팀 시상이 제공됩니다." },
-      { id: "n2", tag: "안내", date: "2026.12.20", title: "기말고사 대비 1:1 학습 코칭 예약 오픈", body: "학습지원 > 1:1 학습 코칭 또는 MY CTL에서 신청 현황을 확인하세요." },
-      { id: "n3", tag: "행사", date: "2026.12.15", title: "AI 리터러시 & 리포트 작성법 특강", body: "생성형 AI 활용 가이드와 학술 인용 실습을 진행합니다." }
+      { id: "n1", tag: "중요", date: "2026.12.28", views: 124, title: "2026-2학기 학습공동체 팀 모집 안내", body: "3~5인 팀을 구성하여 신청할 수 있습니다. 활동 지원금과 우수 팀 시상이 제공됩니다." },
+      { id: "n2", tag: "안내", date: "2026.12.20", views: 89, title: "기말고사 대비 1:1 학습 코칭 예약 오픈", body: "학습지원 > 1:1 학습 코칭 또는 MY CTL에서 신청 현황을 확인하세요." },
+      { id: "n3", tag: "행사", date: "2026.12.15", views: 210, title: "AI 리터러시 & 리포트 작성법 특강", body: "생성형 AI 활용 가이드와 학술 인용 실습을 진행합니다." }
     ],
     programs: [
-      { id: "p1", status: "open", type: "학습공동체", title: "인하 스터디 메이트", period: "상시 모집 · 선착순", desc: "전공·교양 과목별 팀 학습을 지원하는 대표 프로그램입니다." },
-      { id: "p2", status: "open", type: "학습 코칭", title: "1:1 맞춤형 학습 코칭", period: "2026.12.20 ~ 2027.01.10", desc: "학습 습관 진단 후 주간 학습 계획 및 노트 전략을 수립합니다." },
-      { id: "p3", status: "soon", type: "학습 프로그램", title: "생성형 AI 활용 학습 워크숍", period: "2027.01.15 오픈 예정", desc: "프롬프트 설계, 자료 검증, 리포트 구조화 실습 과정입니다." }
+      { id: "p1", status: "open", type: "학습공동체", capacity: 30, applicants: 22, title: "인하 스터디 메이트", period: "상시 모집 · 선착순", desc: "전공·교양 과목별 팀 학습을 지원하는 대표 프로그램입니다." },
+      { id: "p2", status: "open", type: "학습 코칭", capacity: 20, applicants: 14, title: "1:1 맞춤형 학습 코칭", period: "2026.12.20 ~ 2027.01.10", desc: "학습 습관 진단 후 주간 학습 계획 및 노트 전략을 수립합니다." },
+      { id: "p3", status: "soon", type: "학습 프로그램", capacity: 40, applicants: 0, title: "생성형 AI 활용 학습 워크숍", period: "2027.01.15 오픈 예정", desc: "프롬프트 설계, 자료 검증, 리포트 구조화 실습 과정입니다." }
     ],
     tips: [
-      { id: "t1", author: "컴공 23", title: "25분 집중 + 5분 백지 복습", body: "강의가 끝난 직후 핵심 키워드 3개를 적고 연결해 봅니다.", likes: 12 },
-      { id: "t2", author: "경영 24", title: "질문형 목차 노트", body: "소제목을 질문으로 바꾸고 답을 채우면 시험 범위가 선명해집니다.", likes: 9 }
+      { id: "t1", author: "컴공 23", title: "25분 집중 + 5분 백지 복습", body: "강의가 끝난 직후 핵심 키워드 3개를 적고 연결해 봅니다.", likes: 12, date: "2026.12.22" },
+      { id: "t2", author: "경영 24", title: "질문형 목차 노트", body: "소제목을 질문으로 바꾸고 답을 채우면 시험 범위가 선명해집니다.", likes: 9, date: "2026.12.18" }
     ],
     ideas: [
       { id: "i1", author: "기계 22", title: "전공별 AI 활용 가이드북 발간", status: "검토중", votes: 15 },
       { id: "i2", author: "국문 25", title: "시험기간 야간 학습 코칭 부스", status: "반영예정", votes: 21 }
     ],
     projects: [
-      { id: "pr1", title: "신입생 대학생활 적응 키트 제작", members: 6, desc: "수강신청·시간표·학습법 템플릿을 함께 기획합니다." },
-      { id: "pr2", title: "학생 주도 학습법 영상 아카이브", members: 4, desc: "짧은 숏폼 형태로 공부 루틴을 촬영·편집합니다." }
+      { id: "pr1", title: "신입생 대학생활 적응 키트 제작", members: 6, capacity: 10, desc: "수강신청·시간표·학습법 템플릿을 함께 기획합니다." },
+      { id: "pr2", title: "학생 주도 학습법 영상 아카이브", members: 4, capacity: 8, desc: "짧은 숏폼 형태로 공부 루틴을 촬영·편집합니다." }
     ],
     resources: [
       { id: "r1", title: "주간 학습 플래너 템플릿", category: "시간관리", downloads: 142 },
@@ -393,30 +423,23 @@
       { label: "시간관리 및 번아웃 예방", votes: 12 }
     ],
     posts: [
-      { id: "b1", author: "전자 23", title: "학습공동체 첫 모임 후기", body: "기출을 같이 분석하니 놓쳤던 개념이 금방 잡혔습니다.", replies: ["응원합니다!", "어느 과목 팀인가요?"] }
+      { id: "b1", author: "전자 23", date: "2026.12.27", title: "학습공동체 첫 모임 후기", body: "기출을 같이 분석하니 놓쳤던 개념이 금방 잡혔습니다.", replies: [{ id: "c1", author: "경영 24", text: "응원합니다!" }] }
     ],
     qna: [
       { id: "q1", title: "1:1 학습 코칭은 휴학생도 신청 가능한가요?", question: "재학생만 가능한지 궁금합니다.", answer: "정규 재학생 기준이며, 세부 일정은 공지사항을 참고해 주세요." }
     ],
-    my: {
-      applied: [],
-      projects: [],
-      quizResult: null,
-      votedIndex: null
-    }
+    my: { applied: [], projects: [], quizResult: null, votedIndex: null }
   };
 
   function loadDB() {
     try {
       const saved = JSON.parse(localStorage.getItem(DB_KEY));
       return saved ? { ...defaultDB, ...saved, my: { ...defaultDB.my, ...(saved.my || {}) } } : structuredClone(defaultDB);
-    } catch {
-      return structuredClone(defaultDB);
-    }
+    } catch { return structuredClone(defaultDB); }
   }
   let db = loadDB();
+  let slideIdx = 0;
   function saveDB() { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
-
   function showToast(msg) {
     const el = document.getElementById("toast");
     el.textContent = msg;
@@ -424,38 +447,47 @@
     clearTimeout(window._t);
     window._t = setTimeout(() => el.classList.remove("show"), 2200);
   }
+  function today() {
+    const d = new Date();
+    return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}`;
+  }
+  function copyLink() {
+    navigator.clipboard?.writeText(location.href).then(() => showToast("현재 페이지 링크를 복사했습니다."));
+  }
 
   function parseRoute() {
     const hash = location.hash.replace(/^#\/?/, "") || "home";
     const [path, param] = hash.split("/");
     return { path, param };
   }
-
   function navigate(route) {
     location.hash = "#/" + route;
     document.getElementById("gnb").classList.remove("open");
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
-
   window.addEventListener("hashchange", render);
-  document.getElementById("menuBtn").onclick = () => document.getElementById("gnb").classList.toggle("open");
+  document.getElementById("menuBtn").onclick = (e) => {
+    e.stopPropagation();
+    document.getElementById("gnb").classList.toggle("open");
+  };
+  document.addEventListener("click", (e) => {
+    const gnb = document.getElementById("gnb");
+    if (!gnb.contains(e.target) && e.target.id !== "menuBtn") gnb.classList.remove("open");
+  });
 
   function setActiveNav(path) {
     const map = {
-      about: "about", faculty: "faculty", learning: "learning", program: "learning",
-      participation: "participation", quiz: "participation", tips: "participation",
-      ideas: "participation", projects: "participation", resources: "participation", polls: "participation",
-      community: "community", qna: "community",
-      news: "news", notice: "news",
-      myctl: "myctl"
+      about:"about", faculty:"faculty", learning:"learning", program:"learning",
+      participation:"participation", quiz:"participation", tips:"participation",
+      ideas:"participation", projects:"participation", resources:"participation", polls:"participation",
+      community:"community", post:"community", qna:"community",
+      news:"news", notice:"news", search:"search", myctl:"myctl"
     };
-    document.querySelectorAll(".gnb button").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.route === map[path]);
-    });
+    document.querySelectorAll(".gnb button").forEach(btn => btn.classList.toggle("active", btn.dataset.route === map[path]));
   }
 
-  function subHeader(title, desc, parentLabel = "홈", parentRoute = "home") {
+  function subHeader(title, desc, parentLabel="홈", parentRoute="home") {
     return `
       <div class="sub-hero">
         <div class="container">
@@ -463,28 +495,49 @@
             <button onclick="navigate('home')">HOME</button> /
             <button onclick="navigate('${parentRoute}')">${parentLabel}</button> / ${title}
           </div>
-          <h1>${title}</h1>
-          <p style="opacity:0.88;margin-top:6px;">${desc}</p>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;">
+            <div>
+              <h1>${title}</h1>
+              <p style="opacity:0.88;margin-top:6px;">${desc}</p>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="copyLink()">링크 복사</button>
+          </div>
         </div>
-      </div>
-    `;
+      </div>`;
   }
 
+  function changeSlide(delta) {
+    slideIdx = (slideIdx + delta + slides.length) % slides.length;
+    if (parseRoute().path === "home") render();
+  }
+  setInterval(() => {
+    if (parseRoute().path === "home" && !document.hidden) {
+      slideIdx = (slideIdx + 1) % slides.length;
+      const box = document.getElementById("heroSlide");
+      if (box) render();
+    }
+  }, 6000);
+
   function renderHome() {
+    const s = slides[slideIdx];
     const openCount = db.programs.filter(p => p.status === "open").length;
     return `
-      <section class="hero">
+      <section class="hero" id="heroSlide">
         <div class="container hero-grid">
           <div>
-            <div class="hero-eyebrow">INHA UNIVERSITY · CTL</div>
-            <h1>배움의 가능성을<br>함께 만들어 갑니다.</h1>
-            <p>교수와 학생의 성장, 더 나은 대학 교육을 위한 시작.</p>
+            <div class="hero-eyebrow">${s.eyebrow}</div>
+            <h1>${s.title}</h1>
+            <p>${s.desc}</p>
             <div class="hero-actions">
-              <button class="btn btn-white" onclick="navigate('learning')">학습지원 알아보기</button>
-              <button class="btn btn-outline" onclick="navigate('about')">CTL 소개</button>
+              <button class="btn btn-white" onclick="navigate('${s.cta1[1]}')">${s.cta1[0]}</button>
+              <button class="btn btn-outline" onclick="navigate('${s.cta2[1]}')">${s.cta2[0]}</button>
             </div>
           </div>
-          <div class="hero-pager">INHA CENTER FOR TEACHING &amp; LEARNING · 01 / 06</div>
+          <div class="hero-controls">
+            <button class="hero-nav-btn" onclick="changeSlide(-1)" aria-label="이전">‹</button>
+            <span>0${slideIdx + 1} / 0${slides.length}</span>
+            <button class="hero-nav-btn" onclick="changeSlide(1)" aria-label="다음">›</button>
+          </div>
         </div>
       </section>
 
@@ -496,11 +549,10 @@
               <button class="more-link" onclick="navigate('news')">전체 보기 +</button>
             </div>
             ${db.notices.map(n => `
-              <div class="list-row" onclick="navigate('notice/${n.id}')">
+              <div class="list-row" onclick="openNotice('${n.id}')">
                 <div><span class="tag">${n.tag}</span><strong>${n.title}</strong></div>
-                <span class="meta">${n.date}</span>
-              </div>
-            `).join("")}
+                <span class="meta">${n.date} · 조회 ${n.views}</span>
+              </div>`).join("")}
           </div>
 
           <div class="box">
@@ -508,39 +560,37 @@
               <div><div class="kicker">PROGRAM</div><h2>프로그램 모집 (${openCount}건 진행중)</h2></div>
               <button class="more-link" onclick="navigate('learning')">전체 보기 +</button>
             </div>
-            ${db.programs.map(p => `
-              <div class="list-row" onclick="navigate('program/${p.id}')">
-                <div>
-                  <span class="tag ${p.status}">${p.status === "open" ? "모집중" : "예정"}</span>
-                  <strong>${p.title}</strong>
-                  <div class="meta" style="white-space:normal;">${p.period}</div>
-                </div>
-                <span class="meta">상세 →</span>
-              </div>
-            `).join("")}
+            ${db.programs.map(p => {
+              const pct = Math.min(100, Math.round((p.applicants / p.capacity) * 100));
+              return `
+                <div class="list-row" onclick="navigate('program/${p.id}')">
+                  <div style="flex:1;">
+                    <span class="tag ${p.status}">${p.status==="open"?"모집중":"예정"}</span>
+                    <strong>${p.title}</strong>
+                    <div class="meta" style="white-space:normal;">${p.period} · 신청 ${p.applicants}/${p.capacity}명</div>
+                    <div class="bar"><div style="width:${pct}%"></div></div>
+                  </div>
+                </div>`;
+            }).join("")}
           </div>
         </div>
       </section>
 
       <section class="section" style="padding-top:0;">
         <div class="container">
-          <div class="section-head">
-            <div><div class="kicker">QUICK SERVICE</div><h2>원하는 서비스를 빠르게</h2></div>
-          </div>
+          <div class="section-head"><div><div class="kicker">QUICK SERVICE</div><h2>원하는 서비스를 빠르게</h2></div></div>
           <div class="grid-4">
-            <div class="card" onclick="navigate('learning')"><div><div class="card-num">01</div><h3>학습지원</h3><p>학생의 성장을 위한 학습 프로그램</p></div><div class="card-cta">↗</div></div>
-            <div class="card" onclick="navigate('faculty')"><div><div class="card-num">02</div><h3>교수지원</h3><p>교수자의 교육 역량 개발</p></div><div class="card-cta">↗</div></div>
-            <div class="card" onclick="navigate('learning')"><div><div class="card-num">03</div><h3>프로그램 안내</h3><p>다양한 교육 프로그램 살펴보기</p></div><div class="card-cta">↗</div></div>
-            <div class="card" onclick="navigate('qna')"><div><div class="card-num">04</div><h3>질문과 답변</h3><p>궁금한 내용을 확인하고 질문하기</p></div><div class="card-cta">↗</div></div>
+            <div class="card" onclick="navigate('learning')"><div><div class="card-num">01</div><h3>학습지원</h3><p>학생의 성장을 위한 학습 프로그램</p></div><div class="card-cta"><span>이동</span><span>↗</span></div></div>
+            <div class="card" onclick="navigate('faculty')"><div><div class="card-num">02</div><h3>교수지원</h3><p>교수자의 교육 역량 개발</p></div><div class="card-cta"><span>이동</span><span>↗</span></div></div>
+            <div class="card" onclick="navigate('search')"><div><div class="card-num">03</div><h3>통합 검색</h3><p>공지·프로그램·자료 한 번에 찾기</p></div><div class="card-cta"><span>검색</span><span>↗</span></div></div>
+            <div class="card" onclick="navigate('qna')"><div><div class="card-num">04</div><h3>질문과 답변</h3><p>궁금한 내용을 확인하고 질문하기</p></div><div class="card-cta"><span>이동</span><span>↗</span></div></div>
           </div>
         </div>
       </section>
 
       <section class="section" style="padding-top:0;">
         <div class="container">
-          <div class="section-head">
-            <div><div class="kicker">STUDENT PARTICIPATION</div><h2>학생의 참여가 교육을 바꿉니다.</h2></div>
-          </div>
+          <div class="section-head"><div><div class="kicker">STUDENT PARTICIPATION</div><h2>학생의 참여가 교육을 바꿉니다.</h2></div></div>
           <div class="grid-3">
             <div class="card" onclick="navigate('quiz')"><div><div class="card-num">01 · ◎</div><h3>나의 학습 유형 찾기</h3><p>나의 학습 습관을 돌아보고 학습 방식을 발견하세요.</p></div><div class="card-cta">시작하기 →</div></div>
             <div class="card" onclick="navigate('tips')"><div><div class="card-num">02 · ✎</div><h3>학습법 공유</h3><p>나만의 공부 노하우를 다른 학생들과 나눠보세요.</p></div><div class="card-cta">공유하기 →</div></div>
@@ -565,20 +615,6 @@
       <section class="section">
         <div class="container">
           <div class="section-head">
-            <div><div class="kicker">LEARNING SUPPORT</div><h2>학생의 성장을 지원합니다.</h2></div>
-            <button class="more-link" onclick="navigate('learning')">자세히 보기 +</button>
-          </div>
-          <div class="grid-3">
-            <div class="card" onclick="navigate('learning')"><div><div class="card-num">LEARNING PROGRAM</div><h3>학습 프로그램</h3><p>다양한 학습 역량 강화 활동</p></div><div class="card-cta">↗</div></div>
-            <div class="card" onclick="navigate('learning')"><div><div class="card-num">STUDY COMMUNITY</div><h3>학습공동체</h3><p>함께 배우고 성장하는 학습 경험</p></div><div class="card-cta">↗</div></div>
-            <div class="card" onclick="navigate('learning')"><div><div class="card-num">LEARNING COACHING</div><h3>학습 코칭</h3><p>효과적인 학습 방법 탐색</p></div><div class="card-cta">↗</div></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" style="padding-top:0;">
-        <div class="container">
-          <div class="section-head">
             <div><div class="kicker">CTL COMMUNITY</div><h2>함께 나누는 배움</h2></div>
             <button class="more-link" onclick="navigate('community')">커뮤니티 보기 +</button>
           </div>
@@ -587,8 +623,7 @@
             <div class="card" onclick="navigate('community')"><div><div class="card-num">STUDENT COMMUNITY</div><h3>학생 커뮤니티</h3><p>학생들의 학습 경험과 다양한 이야기를 나눠보세요.</p></div><div class="card-cta">학생 게시판 보기 →</div></div>
           </div>
         </div>
-      </section>
-    `;
+      </section>`;
   }
 
   function render() {
@@ -597,6 +632,28 @@
     const app = document.getElementById("app");
 
     if (path === "home") { app.innerHTML = renderHome(); return; }
+
+    if (path === "search") {
+      const q = (window._globalQ || "").trim().toLowerCase();
+      const hits = [];
+      if (q) {
+        db.notices.forEach(n => { if ((n.title+n.body).toLowerCase().includes(q)) hits.push({ type:"공지", title:n.title, route:`notice/${n.id}` }); });
+        db.programs.forEach(p => { if ((p.title+p.desc).toLowerCase().includes(q)) hits.push({ type:"프로그램", title:p.title, route:`program/${p.id}` }); });
+        db.tips.forEach(t => { if ((t.title+t.body).toLowerCase().includes(q)) hits.push({ type:"학습법", title:t.title, route:"tips" }); });
+        db.resources.forEach(r => { if ((r.title+r.category).toLowerCase().includes(q)) hits.push({ type:"자료", title:r.title, route:"resources" }); });
+        db.qna.forEach(x => { if ((x.title+x.question).toLowerCase().includes(q)) hits.push({ type:"Q&A", title:x.title, route:"qna" }); });
+      }
+      app.innerHTML = subHeader("통합 검색", "공지사항, 프로그램, 학습법, 자료, Q&A를 한 번에 검색합니다.") + `
+        <section class="section"><div class="container"><div class="box">
+          <input class="input" placeholder="검색어를 입력하세요 (예: 코칭, AI, 노트)" value="${window._globalQ||""}" oninput="window._globalQ=this.value;render()" autofocus />
+          ${!q ? '<p class="meta">키워드를 입력하면 결과가 바로 표시됩니다.</p>' : hits.length ? hits.map(h => `
+            <div class="list-row" onclick="navigate('${h.route}')">
+              <div><span class="tag">${h.type}</span><strong>${h.title}</strong></div>
+              <span class="meta">이동 →</span>
+            </div>`).join("") : '<p class="meta">검색 결과가 없습니다.</p>'}
+        </div></div></section>`;
+      return;
+    }
 
     if (path === "about") {
       app.innerHTML = subHeader("CTL 소개", "인하대학교 교수학습개발센터 비전과 운영 체계") + `
@@ -621,7 +678,7 @@
     if (path === "learning") {
       const filter = window._progFilter || "all";
       const list = db.programs.filter(p => filter === "all" || p.status === filter);
-      app.innerHTML = subHeader("학습지원 및 프로그램 모집", "원하는 프로그램을 선택해 신청하세요.") + `
+      app.innerHTML = subHeader("학습지원 및 프로그램 모집", "정원 현황을 확인하고 바로 신청하세요.") + `
         <section class="section"><div class="container">
           <div class="toolbar">
             <button class="chip ${filter==="all"?"active":""}" onclick="window._progFilter='all';render()">전체</button>
@@ -631,6 +688,7 @@
           <div class="grid-3">
             ${list.map(p => {
               const applied = db.my.applied.includes(p.id);
+              const pct = Math.min(100, Math.round((p.applicants / p.capacity) * 100));
               return `
                 <div class="card" onclick="navigate('program/${p.id}')">
                   <div>
@@ -638,9 +696,10 @@
                     <span class="meta">${p.type}</span>
                     <h3>${p.title}</h3>
                     <p>${p.desc}</p>
-                    <div class="meta" style="margin-top:8px;">${p.period}</div>
+                    <div class="meta" style="margin-top:8px;">${p.period} · ${p.applicants}/${p.capacity}명</div>
+                    <div class="bar"><div style="width:${pct}%"></div></div>
                   </div>
-                  <div class="card-cta">${applied ? "신청 완료 (상세)" : "자세히 보기 →"}</div>
+                  <div class="card-cta"><span>${applied ? "신청 완료" : "자세히 보기"}</span><span>→</span></div>
                 </div>`;
             }).join("")}
           </div>
@@ -651,10 +710,13 @@
     if (path === "program") {
       const p = db.programs.find(x => x.id === param) || db.programs[0];
       const applied = db.my.applied.includes(p.id);
+      const pct = Math.min(100, Math.round((p.applicants / p.capacity) * 100));
       app.innerHTML = subHeader(p.title, p.period, "학습지원", "learning") + `
         <section class="section"><div class="container"><div class="box">
           <span class="tag ${p.status}">${p.status==="open"?"모집중":"예정"}</span>
-          <p style="margin:14px 0 22px;">${p.desc}</p>
+          <p style="margin:14px 0;">${p.desc}</p>
+          <div class="meta" style="margin-bottom:6px;">현재 신청 인원: ${p.applicants} / ${p.capacity}명 (${pct}%)</div>
+          <div class="bar" style="max-width:420px;margin-bottom:22px;"><div style="width:${pct}%"></div></div>
           <button class="btn ${applied?"btn-soft":"btn-primary"}" ${p.status!=="open"?"disabled":""} onclick="toggleProgram('${p.id}')">
             ${p.status!=="open"?"오픈 예정":applied?"신청 취소하기":"프로그램 신청하기"}
           </button>
@@ -666,7 +728,7 @@
     if (path === "news" || path === "notice") {
       if (path === "notice") {
         const n = db.notices.find(x => x.id === param) || db.notices[0];
-        app.innerHTML = subHeader(n.title, n.date, "소식 및 안내", "news") + `
+        app.innerHTML = subHeader(n.title, `${n.date} · 조회 ${n.views}`, "소식 및 안내", "news") + `
           <section class="section"><div class="container"><div class="box">
             <span class="tag">${n.tag}</span>
             <p style="margin:16px 0 24px;">${n.body}</p>
@@ -677,9 +739,9 @@
       app.innerHTML = subHeader("소식 및 안내", "CTL 공식 공지사항") + `
         <section class="section"><div class="container"><div class="box">
           ${db.notices.map(n => `
-            <div class="list-row" onclick="navigate('notice/${n.id}')">
+            <div class="list-row" onclick="openNotice('${n.id}')">
               <div><span class="tag">${n.tag}</span><strong>${n.title}</strong></div>
-              <span class="meta">${n.date} →</span>
+              <span class="meta">${n.date} · 조회 ${n.views}</span>
             </div>`).join("")}
         </div></div></section>`;
       return;
@@ -689,7 +751,7 @@
       app.innerHTML = subHeader("학생 참여", "진단, 공유, 제안, 프로젝트, 자료, 투표") + `
         <section class="section"><div class="container grid-3">
           <div class="card" onclick="navigate('quiz')"><div><div class="card-num">01</div><h3>나의 학습 유형 찾기</h3><p>학습 습관 진단</p></div><div class="card-cta">이동 →</div></div>
-          <div class="card" onclick="navigate('tips')"><div><div class="card-num">02</div><h3>학습법 공유</h3><p>노하우 작성 및 추천</p></div><div class="card-cta">이동 →</div></div>
+          <div class="card" onclick="navigate('tips')"><div><div class="card-num">02</div><h3>학습법 공유</h3><p>노하우 작성·추천·삭제</p></div><div class="card-cta">이동 →</div></div>
           <div class="card" onclick="navigate('ideas')"><div><div class="card-num">03</div><h3>학생 아이디어 제안</h3><p>교육 개선 의견 등록</p></div><div class="card-cta">이동 →</div></div>
           <div class="card" onclick="navigate('projects')"><div><div class="card-num">04</div><h3>학생 참여 프로젝트</h3><p>팀 프로젝트 참여</p></div><div class="card-cta">이동 →</div></div>
           <div class="card" onclick="navigate('resources')"><div><div class="card-num">05</div><h3>학습 자료 공유</h3><p>템플릿 검색 및 다운로드</p></div><div class="card-cta">이동 →</div></div>
@@ -710,9 +772,9 @@
             </select>
             <label style="display:block;font-weight:700;margin-bottom:6px;">2. 시험 전 우선순위</label>
             <select id="q2" class="select">
-              <option value="visual">전체 목차 정리</option>
-              <option value="practice">기출·예제 풀이</option>
-              <option value="social">스터디 범위 분담</option>
+              <option value="목차 중심">전체 목차 정리</option>
+              <option value="문제 중심">기출·예제 풀이</option>
+              <option value="협력 중심">스터디 범위 분담</option>
             </select>
             <button class="btn btn-primary" type="submit">진단 결과 저장</button>
           </form>
@@ -722,6 +784,8 @@
     }
 
     if (path === "tips") {
+      const sort = window._tipSort || "latest";
+      const list = [...db.tips].sort((a, b) => sort === "likes" ? b.likes - a.likes : 0);
       app.innerHTML = subHeader("학습법 공유", "나만의 공부 노하우를 나누고 추천해 보세요.", "학생 참여", "participation") + `
         <section class="section"><div class="container split-2">
           <div class="box">
@@ -733,12 +797,21 @@
               <button class="btn btn-primary" type="submit">등록하기</button>
             </form>
           </div>
-          <div class="grid-2" style="grid-template-columns:1fr;">
-            ${db.tips.map(t => `
-              <div class="card" onclick="likeTip('${t.id}')">
-                <div><div class="card-num">${t.author}</div><h3>${t.title}</h3><p>${t.body}</p></div>
-                <div class="card-cta">♥ 추천 ${t.likes}</div>
-              </div>`).join("")}
+          <div>
+            <div class="toolbar">
+              <button class="chip ${sort==="latest"?"active":""}" onclick="window._tipSort='latest';render()">최신순</button>
+              <button class="chip ${sort==="likes"?"active":""}" onclick="window._tipSort='likes';render()">추천순</button>
+            </div>
+            <div class="grid-2" style="grid-template-columns:1fr;">
+              ${list.map(t => `
+                <div class="card">
+                  <div><div class="card-num">${t.author} · ${t.date||""}</div><h3>${t.title}</h3><p>${t.body}</p></div>
+                  <div class="card-cta">
+                    <button class="btn btn-soft btn-sm" onclick="likeTip('${t.id}')">♥ 추천 ${t.likes}</button>
+                    <button class="btn btn-danger btn-sm" onclick="deleteTip('${t.id}')">삭제</button>
+                  </div>
+                </div>`).join("")}
+            </div>
           </div>
         </div></section>`;
       return;
@@ -757,9 +830,12 @@
           </div>
           <div class="box">
             ${db.ideas.map(i => `
-              <div class="list-row" onclick="voteIdea('${i.id}')">
+              <div class="list-row">
                 <div><span class="tag">${i.status}</span><strong>${i.title}</strong><div class="meta" style="white-space:normal;">${i.author}</div></div>
-                <span class="btn btn-soft btn-sm">▲ ${i.votes}</span>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn btn-soft btn-sm" onclick="voteIdea('${i.id}')">▲ ${i.votes}</button>
+                  <button class="btn btn-danger btn-sm" onclick="deleteIdea('${i.id}')">삭제</button>
+                </div>
               </div>`).join("")}
           </div>
         </div></section>`;
@@ -771,9 +847,15 @@
         <section class="section"><div class="container grid-2">
           ${db.projects.map(pr => {
             const joined = db.my.projects.includes(pr.id);
+            const pct = Math.min(100, Math.round((pr.members / pr.capacity) * 100));
             return `
               <div class="card" onclick="toggleProject('${pr.id}')">
-                <div><div class="card-num">참여 인원 ${pr.members}명</div><h3>${pr.title}</h3><p>${pr.desc}</p></div>
+                <div>
+                  <div class="card-num">참여 인원 ${pr.members} / ${pr.capacity}명</div>
+                  <h3>${pr.title}</h3>
+                  <p>${pr.desc}</p>
+                  <div class="bar"><div style="width:${pct}%"></div></div>
+                </div>
                 <div class="card-cta">${joined ? "참여중 (클릭 시 취소)" : "참여 신청하기 →"}</div>
               </div>`;
           }).join("")}
@@ -788,11 +870,11 @@
         <section class="section"><div class="container">
           <input class="input" style="max-width:360px;" placeholder="자료 검색 (예: 플래너, 노트)" value="${window._resQuery||""}" oninput="window._resQuery=this.value;render()" />
           <div class="grid-3">
-            ${list.map(r => `
+            ${list.length ? list.map(r => `
               <div class="card" onclick="downloadRes('${r.id}')">
                 <div><span class="tag">${r.category}</span><h3>${r.title}</h3><p>다운로드 ${r.downloads}회</p></div>
                 <div class="card-cta">템플릿 받기 ↓</div>
-              </div>`).join("")}
+              </div>`).join("") : '<p class="meta">검색 결과가 없습니다.</p>'}
           </div>
         </div></section>`;
       return;
@@ -814,12 +896,13 @@
                 <div class="bar"><div style="width:${pct}%"></div></div>
               </div>`;
           }).join("")}
+          ${db.my.votedIndex !== null ? `<button class="btn btn-soft btn-sm" style="margin-top:8px;" onclick="cancelVote()">투표 취소 / 다시 선택</button>` : ""}
         </div></div></section>`;
       return;
     }
 
     if (path === "community") {
-      app.innerHTML = subHeader("학생 커뮤니티", "학습 경험과 이야기를 나누는 게시판") + `
+      app.innerHTML = subHeader("학생 커뮤니티", "게시글을 클릭하면 상세 페이지에서 댓글을 남길 수 있습니다.") + `
         <section class="section"><div class="container split-2">
           <div class="box">
             <h3 style="margin-bottom:12px;">게시글 작성</h3>
@@ -832,13 +915,36 @@
           </div>
           <div class="box">
             ${db.posts.map(p => `
-              <div style="padding:14px 0;border-bottom:1px solid var(--line);">
-                <strong>${p.title}</strong> <span class="meta">· ${p.author}</span>
-                <p style="color:var(--muted);margin:6px 0;">${p.body}</p>
-                <div class="meta" style="white-space:normal;">댓글 ${p.replies.length}개: ${p.replies.join(" / ") || "없음"}</div>
+              <div class="list-row" onclick="navigate('post/${p.id}')">
+                <div>
+                  <strong>${p.title}</strong>
+                  <div class="meta" style="white-space:normal;">${p.author} · ${p.date||""} · 댓글 ${p.replies.length}</div>
+                </div>
+                <span class="meta">보기 →</span>
               </div>`).join("")}
           </div>
         </div></section>`;
+      return;
+    }
+
+    if (path === "post") {
+      const p = db.posts.find(x => x.id === param) || db.posts[0];
+      app.innerHTML = subHeader(p.title, `${p.author} · ${p.date||""}`, "커뮤니티", "community") + `
+        <section class="section"><div class="container"><div class="box" style="max-width:760px;">
+          <p style="margin-bottom:20px;">${p.body}</p>
+          <hr style="border:none;border-top:1px solid var(--line);margin:20px 0;" />
+          <h3 style="margin-bottom:12px;">댓글 (${p.replies.length})</h3>
+          ${p.replies.map(r => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);">
+              <div><strong>${r.author}</strong>: ${r.text}</div>
+              <button class="btn btn-danger btn-sm" onclick="deleteReply('${p.id}','${r.id}')">삭제</button>
+            </div>`).join("") || '<p class="meta">첫 댓글을 남겨보세요.</p>'}
+          <form onsubmit="addReply(event,'${p.id}')" style="margin-top:16px;">
+            <input id="repAuthor" class="input" placeholder="작성자" required />
+            <input id="repText" class="input" placeholder="댓글 내용" required />
+            <button class="btn btn-primary btn-sm" type="submit">댓글 등록</button>
+          </form>
+        </div></div></section>`;
       return;
     }
 
@@ -856,7 +962,10 @@
           <div class="box">
             ${db.qna.map(q => `
               <div style="padding:14px 0;border-bottom:1px solid var(--line);">
-                <strong>Q. ${q.title}</strong>
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <strong>Q. ${q.title}</strong>
+                  <button class="btn btn-danger btn-sm" onclick="deleteQna('${q.id}')">삭제</button>
+                </div>
                 <p style="color:var(--muted);margin:4px 0;">${q.question}</p>
                 <div style="font-size:0.88rem;color:var(--primary);font-weight:600;">A. ${q.answer}</div>
               </div>`).join("")}
@@ -868,33 +977,60 @@
     if (path === "myctl") {
       const appliedList = db.programs.filter(p => db.my.applied.includes(p.id));
       const projectList = db.projects.filter(pr => db.my.projects.includes(pr.id));
-      app.innerHTML = subHeader("MY CTL", "내 신청 내역, 진단 결과 및 활동 기록") + `
-        <section class="section"><div class="container grid-2">
-          <div class="box">
-            <h3 style="margin-bottom:10px;">신청한 프로그램 (${appliedList.length})</h3>
-            ${appliedList.length ? appliedList.map(p => `<div class="list-row" onclick="navigate('program/${p.id}')"><strong>${p.title}</strong><span class="meta">${p.period}</span></div>`).join("") : '<p class="meta">신청한 프로그램이 없습니다.</p>'}
+      app.innerHTML = subHeader("MY CTL", "내 활동 요약, 신청 내역 및 데이터 백업") + `
+        <section class="section"><div class="container">
+          <div class="grid-4" style="margin-bottom:20px;">
+            <div class="stat-tile"><strong>${appliedList.length}</strong><span>신청 프로그램</span></div>
+            <div class="stat-tile"><strong>${projectList.length}</strong><span>참여 프로젝트</span></div>
+            <div class="stat-tile"><strong>${db.tips.length}</strong><span>공유 학습법</span></div>
+            <div class="stat-tile"><strong>${db.ideas.length}</strong><span>제안 아이디어</span></div>
           </div>
-          <div class="box">
-            <h3 style="margin-bottom:10px;">참여 프로젝트 (${projectList.length})</h3>
-            ${projectList.length ? projectList.map(pr => `<div class="list-row" onclick="navigate('projects')"><strong>${pr.title}</strong><span class="meta">참여중</span></div>`).join("") : '<p class="meta">참여 중인 프로젝트가 없습니다.</p>'}
-          </div>
-          <div class="box">
-            <h3 style="margin-bottom:10px;">학습 유형 진단 결과</h3>
-            <p>${db.my.quizResult || "아직 진단을 완료하지 않았습니다."}</p>
-            <button class="btn btn-soft btn-sm" style="margin-top:10px;" onclick="navigate('quiz')">진단하러 가기</button>
-          </div>
-          <div class="box">
-            <h3 style="margin-bottom:10px;">투표 참여 여부</h3>
-            <p>${db.my.votedIndex !== null ? `선택 항목: ${db.polls[db.my.votedIndex]?.label}` : "아직 투표하지 않았습니다."}</p>
-            <button class="btn btn-soft btn-sm" style="margin-top:10px;" onclick="resetAll()">로컬 데이터 초기화</button>
+          <div class="grid-2">
+            <div class="box">
+              <h3 style="margin-bottom:10px;">신청한 프로그램</h3>
+              ${appliedList.length ? appliedList.map(p => `<div class="list-row" onclick="navigate('program/${p.id}')"><strong>${p.title}</strong><span class="meta">${p.period}</span></div>`).join("") : '<p class="meta">신청한 프로그램이 없습니다.</p>'}
+            </div>
+            <div class="box">
+              <h3 style="margin-bottom:10px;">참여 프로젝트</h3>
+              ${projectList.length ? projectList.map(pr => `<div class="list-row" onclick="navigate('projects')"><strong>${pr.title}</strong><span class="meta">참여중</span></div>`).join("") : '<p class="meta">참여 중인 프로젝트가 없습니다.</p>'}
+            </div>
+            <div class="box">
+              <h3 style="margin-bottom:10px;">학습 유형 진단 결과</h3>
+              <p>${db.my.quizResult || "아직 진단을 완료하지 않았습니다."}</p>
+              <button class="btn btn-soft btn-sm" style="margin-top:10px;" onclick="navigate('quiz')">진단하러 가기</button>
+            </div>
+            <div class="box">
+              <h3 style="margin-bottom:10px;">데이터 관리</h3>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                <button class="btn btn-primary btn-sm" onclick="exportDB()">JSON 백업</button>
+                <button class="btn btn-danger btn-sm" onclick="resetAll()">전체 초기화</button>
+              </div>
+            </div>
           </div>
         </div></section>`;
     }
   }
 
+  function openNotice(id) {
+    const n = db.notices.find(x => x.id === id);
+    if (n) { n.views += 1; saveDB(); }
+    navigate("notice/" + id);
+  }
   function toggleProgram(id) {
-    db.my.applied = db.my.applied.includes(id) ? db.my.applied.filter(x => x !== id) : [...db.my.applied, id];
-    saveDB(); showToast("신청 상태가 저장되었습니다."); render();
+    const p = db.programs.find(x => x.id === id);
+    if (!p || p.status !== "open") return;
+    if (db.my.applied.includes(id)) {
+      db.my.applied = db.my.applied.filter(x => x !== id);
+      p.applicants = Math.max(0, p.applicants - 1);
+      showToast("신청이 취소되었습니다.");
+    } else if (p.applicants < p.capacity) {
+      db.my.applied.push(id);
+      p.applicants += 1;
+      showToast("프로그램 신청이 완료되었습니다.");
+    } else {
+      showToast("정원이 마감되었습니다.");
+    }
+    saveDB(); render();
   }
   function submitQuiz(e) {
     e.preventDefault();
@@ -903,12 +1039,16 @@
   }
   function addTip(e) {
     e.preventDefault();
-    db.tips.unshift({ id: "t" + Date.now(), author: tipAuthor.value.trim(), title: tipTitle.value.trim(), body: tipBody.value.trim(), likes: 0 });
+    db.tips.unshift({ id: "t" + Date.now(), author: tipAuthor.value.trim(), title: tipTitle.value.trim(), body: tipBody.value.trim(), likes: 0, date: today() });
     saveDB(); showToast("학습법이 등록되었습니다."); render();
   }
   function likeTip(id) {
     const t = db.tips.find(x => x.id === id);
-    if (t) { t.likes += 1; saveDB(); showToast("추천을 반영했습니다."); render(); }
+    if (t) { t.likes += 1; saveDB(); render(); }
+  }
+  function deleteTip(id) {
+    db.tips = db.tips.filter(x => x.id !== id);
+    saveDB(); showToast("삭제되었습니다."); render();
   }
   function addIdea(e) {
     e.preventDefault();
@@ -917,11 +1057,25 @@
   }
   function voteIdea(id) {
     const i = db.ideas.find(x => x.id === id);
-    if (i) { i.votes += 1; saveDB(); showToast("공감표가 반영되었습니다."); render(); }
+    if (i) { i.votes += 1; saveDB(); render(); }
+  }
+  function deleteIdea(id) {
+    db.ideas = db.ideas.filter(x => x.id !== id);
+    saveDB(); showToast("삭제되었습니다."); render();
   }
   function toggleProject(id) {
-    db.my.projects = db.my.projects.includes(id) ? db.my.projects.filter(x => x !== id) : [...db.my.projects, id];
-    saveDB(); showToast("프로젝트 참여 상태가 업데이트되었습니다."); render();
+    const pr = db.projects.find(x => x.id === id);
+    if (!pr) return;
+    if (db.my.projects.includes(id)) {
+      db.my.projects = db.my.projects.filter(x => x !== id);
+      pr.members = Math.max(0, pr.members - 1);
+      showToast("프로젝트 참여가 취소되었습니다.");
+    } else if (pr.members < pr.capacity) {
+      db.my.projects.push(id);
+      pr.members += 1;
+      showToast("프로젝트 참여가 완료되었습니다.");
+    }
+    saveDB(); render();
   }
   function downloadRes(id) {
     const r = db.resources.find(x => x.id === id);
@@ -935,20 +1089,51 @@
     saveDB(); showToast("템플릿을 다운로드했습니다."); render();
   }
   function castVote(index) {
-    if (db.my.votedIndex !== null) { showToast("이미 투표에 참여하셨습니다."); return; }
+    if (db.my.votedIndex !== null) { showToast("이미 투표에 참여하셨습니다. 취소 후 다시 선택할 수 있습니다."); return; }
     db.polls[index].votes += 1;
     db.my.votedIndex = index;
     saveDB(); showToast("투표가 반영되었습니다."); render();
   }
+  function cancelVote() {
+    if (db.my.votedIndex === null) return;
+    db.polls[db.my.votedIndex].votes = Math.max(0, db.polls[db.my.votedIndex].votes - 1);
+    db.my.votedIndex = null;
+    saveDB(); showToast("투표가 취소되었습니다."); render();
+  }
   function addPost(e) {
     e.preventDefault();
-    db.posts.unshift({ id: "b" + Date.now(), author: postAuthor.value.trim(), title: postTitle.value.trim(), body: postBody.value.trim(), replies: [] });
+    db.posts.unshift({ id: "b" + Date.now(), author: postAuthor.value.trim(), date: today(), title: postTitle.value.trim(), body: postBody.value.trim(), replies: [] });
     saveDB(); showToast("게시글이 등록되었습니다."); render();
+  }
+  function addReply(e, postId) {
+    e.preventDefault();
+    const p = db.posts.find(x => x.id === postId);
+    if (!p) return;
+    p.replies.push({ id: "c" + Date.now(), author: repAuthor.value.trim(), text: repText.value.trim() });
+    saveDB(); showToast("댓글이 등록되었습니다."); render();
+  }
+  function deleteReply(postId, repId) {
+    const p = db.posts.find(x => x.id === postId);
+    if (!p) return;
+    p.replies = p.replies.filter(r => r.id !== repId);
+    saveDB(); showToast("댓글이 삭제되었습니다."); render();
   }
   function addQna(e) {
     e.preventDefault();
     db.qna.unshift({ id: "q" + Date.now(), title: qnaTitle.value.trim(), question: qnaBody.value.trim(), answer: "담당자 확인 후 답변이 등록될 예정입니다." });
     saveDB(); showToast("질문이 등록되었습니다."); render();
+  }
+  function deleteQna(id) {
+    db.qna = db.qna.filter(x => x.id !== id);
+    saveDB(); showToast("질문이 삭제되었습니다."); render();
+  }
+  function exportDB() {
+    const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "inha-ctl-backup.json";
+    a.click();
+    showToast("JSON 백업 파일을 다운로드했습니다.");
   }
   function resetAll() {
     localStorage.removeItem(DB_KEY);
