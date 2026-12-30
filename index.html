@@ -89,32 +89,9 @@
             <a href="#news" class="more-link">전체 보기 +</a>
           </div>
 
-          <div class="notice-list">
-            <a href="#news" class="notice-item">
-              <span class="notice-category">안내</span>
-              <span class="notice-title">
-                CTL 홈페이지 공지사항 영역
-              </span>
-              <span class="notice-date">-</span>
-            </a>
-
-            <a href="#news" class="notice-item">
-              <span class="notice-category">소식</span>
-              <span class="notice-title">
-                새로운 교육 소식을 확인하세요.
-              </span>
-              <span class="notice-date">-</span>
-            </a>
-
-            <a href="#news" class="notice-item">
-              <span class="notice-category">자료</span>
-              <span class="notice-title">
-                교수학습 관련 자료 안내
-              </span>
-              <span class="notice-date">-</span>
-            </a>
-          </div>
-        </div>
+          <div class="notice-list" id="noticeList">
+  <p>공지사항을 불러오는 중입니다.</p>
+</div>
 
 
         <div class="program-box">
@@ -127,16 +104,14 @@
           </div>
 
           <div class="program-content">
-            <div class="program-icon">P</div>
-            <div>
-              <span class="program-status">PROGRAM INFORMATION</span>
-              <h3>나에게 맞는 학습 프로그램을 찾아보세요.</h3>
-              <p>
-                다양한 학습지원 프로그램과 참여 정보를 확인할 수 있습니다.
-              </p>
-              <a href="#learning" class="text-link">
-                프로그램 알아보기 →
-              </a>
+           <div id="programList">
+  <div class="program-content">
+    <div class="program-icon">P</div>
+    <div>
+      <span class="program-status">PROGRAM</span>
+      <h3>프로그램을 불러오는 중입니다.</h3>
+      <p>잠시만 기다려 주세요.</p>
+  
             </div>
           </div>
         </div>
@@ -422,6 +397,182 @@
       });
     });
   </script>
+<script>
+  // 안전하게 링크 주소 확인
+  function safeLink(url) {
+    if (typeof url !== "string") return "#";
 
+    if (
+      url.startsWith("https://") ||
+      url.startsWith("http://") ||
+      url.startsWith("#") ||
+      url.startsWith("/")
+    ) {
+      return url;
+    }
+
+    return "#";
+  }
+
+  // HTML 요소 생성
+  function makeElement(tag, className, text) {
+    const element = document.createElement(tag);
+
+    if (className) {
+      element.className = className;
+    }
+
+    if (text !== undefined) {
+      element.textContent = text;
+    }
+
+    return element;
+  }
+
+  // 공지사항 출력
+  function renderNotices(notices) {
+    const container = document.getElementById("noticeList");
+
+    container.replaceChildren();
+
+    if (!Array.isArray(notices) || notices.length === 0) {
+      container.append(
+        makeElement("p", "", "등록된 공지사항이 없습니다.")
+      );
+      return;
+    }
+
+    const sortedNotices = [...notices].sort((a, b) =>
+      String(b.date || "").localeCompare(String(a.date || ""))
+    );
+
+    sortedNotices.forEach(notice => {
+      const link = makeElement("a", "notice-item");
+      link.href = safeLink(notice.url);
+
+      const category = makeElement(
+        "span",
+        "notice-category",
+        notice.category || "안내"
+      );
+
+      const title = makeElement(
+        "span",
+        "notice-title",
+        notice.title || "제목 없음"
+      );
+
+      const date = makeElement(
+        "span",
+        "notice-date",
+        notice.date || "-"
+      );
+
+      if (notice.isDemo) {
+        title.textContent += " (예시)";
+      }
+
+      link.append(category, title, date);
+      container.append(link);
+    });
+  }
+
+  // 프로그램 출력
+  function renderPrograms(programs) {
+    const container = document.getElementById("programList");
+
+    container.replaceChildren();
+
+    if (!Array.isArray(programs) || programs.length === 0) {
+      container.append(
+        makeElement("p", "", "현재 등록된 프로그램이 없습니다.")
+      );
+      return;
+    }
+
+    programs.forEach(program => {
+      const card = makeElement("div", "program-content");
+
+      const icon = makeElement("div", "program-icon", "P");
+
+      const content = document.createElement("div");
+
+      const status = makeElement(
+        "span",
+        "program-status",
+        program.status || "PROGRAM"
+      );
+
+      const title = makeElement(
+        "h3",
+        "",
+        program.title || "프로그램 제목"
+      );
+
+      const description = makeElement(
+        "p",
+        "",
+        program.description || ""
+      );
+
+      if (program.isDemo) {
+        title.textContent += " (예시)";
+      }
+
+      const link = makeElement(
+        "a",
+        "text-link",
+        "프로그램 알아보기 →"
+      );
+
+      link.href = safeLink(program.url);
+
+      content.append(status, title, description, link);
+      card.append(icon, content);
+      container.append(card);
+    });
+  }
+
+  // JSON 데이터 불러오기
+  async function loadCTLData() {
+    const noticeContainer = document.getElementById("noticeList");
+    const programContainer = document.getElementById("programList");
+
+    try {
+      const response = await fetch("./data.json");
+
+      if (!response.ok) {
+        throw new Error("데이터 파일을 불러오지 못했습니다.");
+      }
+
+      const data = await response.json();
+
+      renderNotices(data.notices);
+      renderPrograms(data.programs);
+
+    } catch (error) {
+      console.error("CTL 데이터 오류:", error);
+
+      noticeContainer.replaceChildren(
+        makeElement(
+          "p",
+          "",
+          "공지사항을 불러오지 못했습니다."
+        )
+      );
+
+      programContainer.replaceChildren(
+        makeElement(
+          "p",
+          "",
+          "프로그램을 불러오지 못했습니다."
+        )
+      );
+    }
+  }
+
+  // 페이지가 열리면 실행
+  loadCTLData();
+</script>
 </body>
 </html>
