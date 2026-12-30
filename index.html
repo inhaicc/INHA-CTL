@@ -4,42 +4,196 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>인하대학교 교수학습개발센터</title>
+  <title>인하대학교 교수학습개발센터 | INHA CTL</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <header>
-    <h1>INHA UNIVERSITY</h1>
-    <p>교수학습개발센터</p>
+  <!-- HEADER -->
+  <header class="header">
+    <a href="#" class="logo">
+      <span>INHA</span>
+      <small>CTL</small>
+    </a>
 
     <nav>
-      <a href="#">센터소개</a>
-      <a href="#">교수지원</a>
-      <a href="#">학습지원</a>
-      <a href="#">공지사항</a>
-      <a href="#">자료실</a>
+      <a href="#about">센터소개</a>
+      <a href="#programs">교수지원</a>
+      <a href="#programs">학습지원</a>
+      <a href="#notice">공지사항</a>
+      <a href="#service">주요서비스</a>
     </nav>
+
+    <a href="#service" class="header-button">바로가기 ↗</a>
   </header>
 
+  <!-- MAIN VISUAL -->
   <main>
-    <section>
-      <p>INHA UNIVERSITY CTL</p>
-      <h2>더 나은 교육,<br>더 나은 배움의 시작</h2>
-      <p>
-        교수와 학생이 함께 성장하는 교육 환경을 만들어 갑니다.
-      </p>
-      <a href="#">프로그램 알아보기</a>
+
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">INHA UNIVERSITY · CENTER FOR TEACHING AND LEARNING</span>
+
+        <h1>
+          더 나은 교육,<br>
+          <span>더 큰 가능성.</span>
+        </h1>
+
+        <p>
+          교수와 학생이 함께 성장하는 교육 환경.<br>
+          인하대학교 교수학습개발센터가 함께합니다.
+        </p>
+
+        <a href="#about" class="main-button">
+          CTL 알아보기 →
+        </a>
+      </div>
+
+      <div class="hero-number">
+        <span>INHA</span>
+        <strong>CTL</strong>
+        <small>LEARNING & INNOVATION</small>
+      </div>
     </section>
 
-    <section>
-      <h2>NOTICE</h2>
-      <p>CTL의 새로운 소식을 확인하세요.</p>
+    <!-- INTRODUCTION -->
+    <section class="intro section" id="about">
+      <div>
+        <span class="section-label">ABOUT CTL</span>
+        <h2>
+          Teaching better.<br>
+          Learning deeper.
+        </h2>
+      </div>
+
+      <div class="intro-text">
+        <p>
+          인하대학교 교수학습개발센터는
+          교수와 학생의 역량 향상을 지원하고
+          대학 교육의 발전을 만들어 갑니다.
+        </p>
+        <a href="#programs">센터의 프로그램 살펴보기 ↗</a>
+      </div>
     </section>
+
+    <!-- PROGRAMS -->
+    <section class="programs section" id="programs">
+      <div class="section-heading">
+        <div>
+          <span class="section-label">OUR PROGRAMS</span>
+          <h2>교육의 성장을 지원합니다.</h2>
+        </div>
+        <p>교수와 학생을 위한 다양한 교육 프로그램</p>
+      </div>
+
+      <div class="program-grid">
+
+        <article class="program-card professor">
+          <span class="card-number">01 / PROFESSOR</span>
+          <div class="card-content">
+            <h3>교수지원</h3>
+            <p>더 나은 강의와 교육을 위한<br>교수역량 개발 프로그램</p>
+            <a href="#service">자세히 보기 ↗</a>
+          </div>
+        </article>
+
+        <article class="program-card student">
+          <span class="card-number">02 / STUDENT</span>
+          <div class="card-content">
+            <h3>학습지원</h3>
+            <p>자기주도적 학습과 성장을 위한<br>학생 맞춤형 프로그램</p>
+            <a href="#service">자세히 보기 ↗</a>
+          </div>
+        </article>
+
+        <article class="program-card research">
+          <span class="card-number">03 / RESEARCH</span>
+          <div class="card-content">
+            <h3>교육혁신</h3>
+            <p>미래 교육을 위한<br>교수학습 연구와 혁신</p>
+            <a href="#service">자세히 보기 ↗</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- NOTICE -->
+    <section class="notice section" id="notice">
+      <div class="section-heading">
+        <div>
+          <span class="section-label">NOTICE</span>
+          <h2>새로운 소식</h2>
+        </div>
+        <a href="#notice-list">전체보기 ↗</a>
+      </div>
+
+      <div class="notice-list" id="notice-list">
+        <a href="#notice-list" class="notice-item">
+          <span class="notice-tag">NOTICE</span>
+          <strong>교수학습개발센터 프로그램 안내</strong>
+          <span class="notice-date">2026.12.31</span>
+          <span>↗</span>
+        </a>
+
+        <a href="#notice-list" class="notice-item">
+          <span class="notice-tag">PROGRAM</span>
+          <strong>학생 학습역량 강화 프로그램 소개</strong>
+          <span class="notice-date">2026.12.20</span>
+          <span>↗</span>
+        </a>
+
+        <a href="#notice-list" class="notice-item">
+          <span class="notice-tag">NEWS</span>
+          <strong>CTL 교육혁신 소식</strong>
+          <span class="notice-date">2026.12.15</span>
+          <span>↗</span>
+        </a>
+      </div>
+      <p class="demo-note">※ 현재 공지사항은 디자인 확인을 위한 예시 콘텐츠입니다.</p>
+    </section>
+
+    <!-- SERVICE -->
+    <section class="service section" id="service">
+      <span class="section-label">QUICK SERVICE</span>
+      <h2>무엇을 도와드릴까요?</h2>
+
+      <div class="service-grid">
+        <a href="#service">
+          <span>01</span>
+          <strong>교수지원 프로그램</strong>
+          <small>교수역량 향상 프로그램 안내 ↗</small>
+        </a>
+
+        <a href="#service">
+          <span>02</span>
+          <strong>학습지원 프로그램</strong>
+          <small>학생 학습 프로그램 안내 ↗</small>
+        </a>
+
+        <a href="#service">
+          <span>03</span>
+          <strong>학습 자료실</strong>
+          <small>다양한 학습 자료 확인 ↗</small>
+        </a>
+
+        <a href="#service">
+          <span>04</span>
+          <strong>문의하기</strong>
+          <small>CTL에 문의하기 ↗</small>
+        </a>
+      </div>
+    </section>
+
   </main>
 
+  <!-- FOOTER -->
   <footer>
+    <div class="footer-logo">INHA UNIVERSITY · CTL</div>
     <p>인하대학교 교수학습개발센터</p>
-    <p>INHA UNIVERSITY CENTER FOR TEACHING AND LEARNING</p>
+    <small>본 사이트는 홈페이지 제작 및 디자인 학습을 위한 비공식 시안입니다.</small>
+    <small>© 2026 INHA CTL DESIGN PROJECT.</small>
   </footer>
 
 </body>
