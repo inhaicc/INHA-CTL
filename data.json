@@ -1,0 +1,40 @@
+{
+  "notices": [
+    {
+      "id": 1,
+      "category": "안내",
+      "title": "공지사항 예시입니다. 실제 공지로 교체해 주세요.",
+      "date": "2026-12-31",
+      "url": "#",
+      "isDemo": true
+    },
+    {
+      "id": 2,
+      "category": "모집",
+      "title": "학생 참여 프로그램 안내 예시입니다.",
+      "date": "2026-12-30",
+      "url": "#",
+      "isDemo": true
+    }
+  ],
+  "programs": [
+    {
+      "id": 1,
+      "category": "학습지원",
+      "title": "학습지원 프로그램 예시",
+      "description": "실제 프로그램 정보로 교체해 주세요.",
+      "status": "예시",
+      "url": "#",
+      "isDemo": true
+    },
+    {
+      "id": 2,
+      "category": "학생참여",
+      "title": "학생 참여 프로젝트 예시",
+      "description": "실제 모집 내용으로 교체해 주세요.",
+      "status": "예시",
+      "url": "#",
+      "isDemo": true
+    }
+  ]
+}
