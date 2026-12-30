@@ -4,7 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>인하대학교 교수학습개발센터 | INHA CTL</title>
+  <meta name="description" content="인하대학교 교수학습개발센터 INHA CTL">
+  <title>INHA CTL | 인하대학교 교수학습개발센터</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -12,189 +13,415 @@
 
   <!-- HEADER -->
   <header class="header">
-    <a href="#" class="logo">
-      <span>INHA</span>
-      <small>CTL</small>
-    </a>
+    <div class="header-inner">
 
-    <nav>
-      <a href="#about">센터소개</a>
-      <a href="#programs">교수지원</a>
-      <a href="#programs">학습지원</a>
-      <a href="#notice">공지사항</a>
-      <a href="#service">주요서비스</a>
-    </nav>
+      <a href="#home" class="logo">
+        <span class="logo-main">INHA</span>
+        <span class="logo-sub">CENTER FOR TEACHING & LEARNING</span>
+      </a>
 
-    <a href="#service" class="header-button">바로가기 ↗</a>
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="메뉴 열기" aria-expanded="false">
+        ☰
+      </button>
+
+      <nav class="nav" id="navMenu">
+        <a href="#about">CTL 소개</a>
+        <a href="#faculty">교수지원</a>
+        <a href="#learning">학습지원</a>
+        <a href="#participation">학생 참여</a>
+        <a href="#community">커뮤니티</a>
+        <a href="#news">소식 및 안내</a>
+        <a href="#myctl" class="myctl">MY CTL</a>
+      </nav>
+
+    </div>
   </header>
 
-  <!-- MAIN VISUAL -->
+
   <main>
 
-    <section class="hero">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+
       <div class="hero-content">
-        <span class="eyebrow">INHA UNIVERSITY · CENTER FOR TEACHING AND LEARNING</span>
+        <span class="eyebrow">INHA UNIVERSITY · CTL</span>
 
         <h1>
-          더 나은 교육,<br>
-          <span>더 큰 가능성.</span>
+          배움의 가능성을<br>
+          함께 만들어 갑니다.
         </h1>
 
         <p>
-          교수와 학생이 함께 성장하는 교육 환경.<br>
-          인하대학교 교수학습개발센터가 함께합니다.
+          교수와 학생의 성장,<br>
+          더 나은 대학 교육을 위한 시작.
         </p>
 
-        <a href="#about" class="main-button">
-          CTL 알아보기 →
-        </a>
+        <div class="hero-buttons">
+          <a href="#learning" class="btn btn-primary">
+            학습지원 알아보기
+          </a>
+          <a href="#about" class="btn btn-outline">
+            CTL 소개
+          </a>
+        </div>
       </div>
 
-      <div class="hero-number">
-        <span>INHA</span>
-        <strong>CTL</strong>
-        <small>LEARNING & INNOVATION</small>
+      <div class="hero-bottom">
+        <span>INHA CENTER FOR TEACHING & LEARNING</span>
+        <span>01 / 06</span>
       </div>
     </section>
 
-    <!-- INTRODUCTION -->
-    <section class="intro section" id="about">
-      <div>
-        <span class="section-label">ABOUT CTL</span>
+
+    <!-- NOTICE & PROGRAM -->
+    <section class="notice-section section" id="news">
+
+      <div class="notice-grid">
+
+        <div class="notice-box">
+          <div class="section-heading">
+            <div>
+              <span class="section-label">NOTICE</span>
+              <h2>공지사항</h2>
+            </div>
+            <a href="#news" class="more-link">전체 보기 +</a>
+          </div>
+
+          <div class="notice-list">
+            <a href="#news" class="notice-item">
+              <span class="notice-category">안내</span>
+              <span class="notice-title">
+                CTL 홈페이지 공지사항 영역
+              </span>
+              <span class="notice-date">-</span>
+            </a>
+
+            <a href="#news" class="notice-item">
+              <span class="notice-category">소식</span>
+              <span class="notice-title">
+                새로운 교육 소식을 확인하세요.
+              </span>
+              <span class="notice-date">-</span>
+            </a>
+
+            <a href="#news" class="notice-item">
+              <span class="notice-category">자료</span>
+              <span class="notice-title">
+                교수학습 관련 자료 안내
+              </span>
+              <span class="notice-date">-</span>
+            </a>
+          </div>
+        </div>
+
+
+        <div class="program-box">
+          <div class="section-heading">
+            <div>
+              <span class="section-label">PROGRAM</span>
+              <h2>프로그램 모집</h2>
+            </div>
+            <a href="#learning" class="more-link">전체 보기 +</a>
+          </div>
+
+          <div class="program-content">
+            <div class="program-icon">P</div>
+            <div>
+              <span class="program-status">PROGRAM INFORMATION</span>
+              <h3>나에게 맞는 학습 프로그램을 찾아보세요.</h3>
+              <p>
+                다양한 학습지원 프로그램과 참여 정보를 확인할 수 있습니다.
+              </p>
+              <a href="#learning" class="text-link">
+                프로그램 알아보기 →
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- QUICK MENU -->
+    <section class="quick-section section">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-label">QUICK SERVICE</span>
+          <h2>원하는 서비스를 빠르게</h2>
+        </div>
+      </div>
+
+      <div class="quick-grid">
+
+        <a href="#learning" class="quick-card">
+          <span class="quick-number">01</span>
+          <h3>학습지원</h3>
+          <p>학생의 성장을 위한 학습 프로그램</p>
+          <span class="quick-arrow">↗</span>
+        </a>
+
+        <a href="#faculty" class="quick-card">
+          <span class="quick-number">02</span>
+          <h3>교수지원</h3>
+          <p>교수자의 교육 역량 개발</p>
+          <span class="quick-arrow">↗</span>
+        </a>
+
+        <a href="#learning" class="quick-card">
+          <span class="quick-number">03</span>
+          <h3>프로그램 안내</h3>
+          <p>다양한 교육 프로그램 살펴보기</p>
+          <span class="quick-arrow">↗</span>
+        </a>
+
+        <a href="#community" class="quick-card">
+          <span class="quick-number">04</span>
+          <h3>질문과 답변</h3>
+          <p>궁금한 내용을 확인하고 질문하기</p>
+          <span class="quick-arrow">↗</span>
+        </a>
+
+      </div>
+    </section>
+
+
+    <!-- STUDENT PARTICIPATION -->
+    <section class="participation-section" id="participation">
+
+      <div class="participation-inner">
+
+        <div class="participation-heading">
+          <span class="section-label">STUDENT PARTICIPATION</span>
+
+          <h2>
+            학생의 참여가<br>
+            교육을 바꿉니다.
+          </h2>
+
+          <p>
+            나의 배움을 발견하고, 서로의 경험을 나누며<br>
+            더 나은 대학 교육을 함께 만들어 갑니다.
+          </p>
+        </div>
+
+
+        <div class="participation-grid">
+
+          <a href="#learning-type" class="participation-card">
+            <span class="card-number">01</span>
+            <span class="card-icon">◎</span>
+            <h3>나의 학습 유형 찾기</h3>
+            <p>나의 학습 습관을 돌아보고 학습 방식을 발견하세요.</p>
+            <span class="card-link">시작하기 →</span>
+          </a>
+
+          <a href="#study-share" class="participation-card">
+            <span class="card-number">02</span>
+            <span class="card-icon">✎</span>
+            <h3>학습법 공유</h3>
+            <p>나만의 공부 노하우를 다른 학생들과 나눠보세요.</p>
+            <span class="card-link">공유하기 →</span>
+          </a>
+
+          <a href="#idea" class="participation-card">
+            <span class="card-number">03</span>
+            <span class="card-icon">◇</span>
+            <h3>학생 아이디어 제안</h3>
+            <p>더 나은 교육 환경을 위한 의견을 제안하세요.</p>
+            <span class="card-link">제안하기 →</span>
+          </a>
+
+          <a href="#project" class="participation-card">
+            <span class="card-number">04</span>
+            <span class="card-icon">↗</span>
+            <h3>학생 참여 프로젝트</h3>
+            <p>학생들과 함께 새로운 교육 활동을 만들어 갑니다.</p>
+            <span class="card-link">살펴보기 →</span>
+          </a>
+
+          <a href="#archive" class="participation-card">
+            <span class="card-number">05</span>
+            <span class="card-icon">▤</span>
+            <h3>학습 자료 공유</h3>
+            <p>학습에 유용한 자료와 템플릿을 만나보세요.</p>
+            <span class="card-link">자료 보기 →</span>
+          </a>
+
+          <a href="#poll" class="participation-card">
+            <span class="card-number">06</span>
+            <span class="card-icon">◉</span>
+            <h3>학생 투표 및 설문</h3>
+            <p>학생들의 목소리로 교육의 변화를 만들어 보세요.</p>
+            <span class="card-link">참여하기 →</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="about-section section" id="about">
+
+      <div class="about-content">
+        <span class="section-label">ABOUT INHA CTL</span>
+
         <h2>
-          Teaching better.<br>
-          Learning deeper.
+          더 나은 배움을 위한<br>
+          교육의 중심.
         </h2>
-      </div>
 
-      <div class="intro-text">
         <p>
-          인하대학교 교수학습개발센터는
-          교수와 학생의 역량 향상을 지원하고
-          대학 교육의 발전을 만들어 갑니다.
+          인하대학교 교수학습개발센터는 교수와 학생의
+          성장과 발전을 지원하며 대학 교육의 질을
+          높이기 위한 다양한 활동을 수행합니다.
         </p>
-        <a href="#programs">센터의 프로그램 살펴보기 ↗</a>
+
+        <a href="#about" class="btn btn-dark">
+          센터 소개 →
+        </a>
       </div>
+
+      <div class="about-image">
+        <div class="about-image-text">
+          <span>INHA UNIVERSITY</span>
+          <strong>Learning<br>Beyond Limits</strong>
+        </div>
+      </div>
+
     </section>
 
-    <!-- PROGRAMS -->
-    <section class="programs section" id="programs">
+
+    <!-- LEARNING -->
+    <section class="learning-section section" id="learning">
+
       <div class="section-heading">
         <div>
-          <span class="section-label">OUR PROGRAMS</span>
-          <h2>교육의 성장을 지원합니다.</h2>
+          <span class="section-label">LEARNING SUPPORT</span>
+          <h2>학생의 성장을 지원합니다.</h2>
         </div>
-        <p>교수와 학생을 위한 다양한 교육 프로그램</p>
+        <a href="#learning" class="more-link">자세히 보기 +</a>
       </div>
 
-      <div class="program-grid">
+      <div class="learning-grid">
 
-        <article class="program-card professor">
-          <span class="card-number">01 / PROFESSOR</span>
-          <div class="card-content">
-            <h3>교수지원</h3>
-            <p>더 나은 강의와 교육을 위한<br>교수역량 개발 프로그램</p>
-            <a href="#service">자세히 보기 ↗</a>
-          </div>
-        </article>
+        <a href="#learning" class="learning-card">
+          <span class="learning-tag">LEARNING PROGRAM</span>
+          <h3>학습 프로그램</h3>
+          <p>다양한 학습 역량 강화 활동</p>
+          <span class="learning-arrow">↗</span>
+        </a>
 
-        <article class="program-card student">
-          <span class="card-number">02 / STUDENT</span>
-          <div class="card-content">
-            <h3>학습지원</h3>
-            <p>자기주도적 학습과 성장을 위한<br>학생 맞춤형 프로그램</p>
-            <a href="#service">자세히 보기 ↗</a>
-          </div>
-        </article>
+        <a href="#learning" class="learning-card">
+          <span class="learning-tag">STUDY COMMUNITY</span>
+          <h3>학습공동체</h3>
+          <p>함께 배우고 성장하는 학습 경험</p>
+          <span class="learning-arrow">↗</span>
+        </a>
 
-        <article class="program-card research">
-          <span class="card-number">03 / RESEARCH</span>
-          <div class="card-content">
-            <h3>교육혁신</h3>
-            <p>미래 교육을 위한<br>교수학습 연구와 혁신</p>
-            <a href="#service">자세히 보기 ↗</a>
-          </div>
-        </article>
+        <a href="#learning" class="learning-card">
+          <span class="learning-tag">LEARNING COACHING</span>
+          <h3>학습 코칭</h3>
+          <p>효과적인 학습 방법 탐색</p>
+          <span class="learning-arrow">↗</span>
+        </a>
 
       </div>
     </section>
 
-    <!-- NOTICE -->
-    <section class="notice section" id="notice">
-      <div class="section-heading">
-        <div>
-          <span class="section-label">NOTICE</span>
-          <h2>새로운 소식</h2>
+
+    <!-- COMMUNITY -->
+    <section class="community-section" id="community">
+
+      <div class="community-inner">
+
+        <div class="section-heading">
+          <div>
+            <span class="section-label">CTL COMMUNITY</span>
+            <h2>함께 나누는 배움</h2>
+          </div>
+          <a href="#community" class="more-link">커뮤니티 보기 +</a>
         </div>
-        <a href="#notice-list">전체보기 ↗</a>
-      </div>
 
-      <div class="notice-list" id="notice-list">
-        <a href="#notice-list" class="notice-item">
-          <span class="notice-tag">NOTICE</span>
-          <strong>교수학습개발센터 프로그램 안내</strong>
-          <span class="notice-date">2026.12.31</span>
-          <span>↗</span>
-        </a>
+        <div class="community-grid">
 
-        <a href="#notice-list" class="notice-item">
-          <span class="notice-tag">PROGRAM</span>
-          <strong>학생 학습역량 강화 프로그램 소개</strong>
-          <span class="notice-date">2026.12.20</span>
-          <span>↗</span>
-        </a>
+          <div class="community-card official">
+            <span class="community-label">OFFICIAL NEWS</span>
+            <h3>CTL 공식 소식</h3>
+            <p>센터의 주요 소식과 교육 프로그램을 확인하세요.</p>
+            <a href="#news">공식 소식 보기 →</a>
+          </div>
 
-        <a href="#notice-list" class="notice-item">
-          <span class="notice-tag">NEWS</span>
-          <strong>CTL 교육혁신 소식</strong>
-          <span class="notice-date">2026.12.15</span>
-          <span>↗</span>
-        </a>
-      </div>
-      <p class="demo-note">※ 현재 공지사항은 디자인 확인을 위한 예시 콘텐츠입니다.</p>
-    </section>
+          <div class="community-card student">
+            <span class="community-label">STUDENT COMMUNITY</span>
+            <h3>학생 커뮤니티</h3>
+            <p>학생들의 학습 경험과 다양한 이야기를 나눠보세요.</p>
+            <a href="#community">학생 게시판 보기 →</a>
+          </div>
 
-    <!-- SERVICE -->
-    <section class="service section" id="service">
-      <span class="section-label">QUICK SERVICE</span>
-      <h2>무엇을 도와드릴까요?</h2>
-
-      <div class="service-grid">
-        <a href="#service">
-          <span>01</span>
-          <strong>교수지원 프로그램</strong>
-          <small>교수역량 향상 프로그램 안내 ↗</small>
-        </a>
-
-        <a href="#service">
-          <span>02</span>
-          <strong>학습지원 프로그램</strong>
-          <small>학생 학습 프로그램 안내 ↗</small>
-        </a>
-
-        <a href="#service">
-          <span>03</span>
-          <strong>학습 자료실</strong>
-          <small>다양한 학습 자료 확인 ↗</small>
-        </a>
-
-        <a href="#service">
-          <span>04</span>
-          <strong>문의하기</strong>
-          <small>CTL에 문의하기 ↗</small>
-        </a>
+        </div>
       </div>
     </section>
+
 
   </main>
 
+
   <!-- FOOTER -->
-  <footer>
-    <div class="footer-logo">INHA UNIVERSITY · CTL</div>
-    <p>인하대학교 교수학습개발센터</p>
-    <small>본 사이트는 홈페이지 제작 및 디자인 학습을 위한 비공식 시안입니다.</small>
-    <small>© 2026 INHA CTL DESIGN PROJECT.</small>
+  <footer class="footer">
+
+    <div class="footer-inner">
+
+      <div class="footer-logo">
+        INHA CTL
+      </div>
+
+      <div class="footer-info">
+        <p>인하대학교 교수학습개발센터</p>
+        <p>
+          본 홈페이지는 인하대학교 교수학습개발센터의
+          정보 제공 및 학생 참여를 위한 웹사이트입니다.
+        </p>
+        <p class="copyright">
+          © INHA CTL. All Rights Reserved.
+        </p>
+      </div>
+
+      <a href="#home" class="top-button">TOP ↑</a>
+
+    </div>
+
   </footer>
+
+
+  <!-- MOBILE MENU SCRIPT -->
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navMenu.classList.toggle("active");
+      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "메뉴 닫기" : "메뉴 열기"
+      );
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    navMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navMenu.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "메뉴 열기");
+        menuToggle.textContent = "☰";
+      });
+    });
+  </script>
 
 </body>
 </html>
