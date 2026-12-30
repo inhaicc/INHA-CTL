@@ -4,125 +4,960 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>INHA CTL | 인하대학교 교수학습개발센터</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
   <style>
     :root {
-      /* Inha University Brand Palette */
-      --inha-navy: #002b5c;
-      --inha-blue: #005bac;
-      --inha-sky: #00a0e9;
-      --inha-ice: #eef5fc;
-      --inha-gold: #c9a227; /* 포인트용 절제된 골드 */
-
-      /* Neutral Modern UI */
-      --bg: #f5f7fb;
+      --primary: #0b4f8a;
+      --primary-dark: #07365f;
+      --accent: #0094d8;
+      --bg: #f5f7fa;
       --surface: #ffffff;
-      --text: #0f172a;
-      --text-sub: #475569;
-      --muted: #94a3b8;
-      --border: #e2e8f0;
-      --radius-lg: 22px;
-      --radius-md: 14px;
-      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 12px 32px rgba(0, 43, 92, 0.08);
-      --shadow-lg: 0 20px 50px rgba(0, 43, 92, 0.14);
+      --text: #1c2430;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --radius: 12px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       background: var(--bg);
+      color: var(--text);
       line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
-    button, input, textarea, select { font: inherit; }
+    button, input, textarea, select { font: inherit; color: inherit; }
 
     /* Header */
-    header {
+    .site-header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+      z-index: 50;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
     }
-    .nav-wrap {
+    .header-inner {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 14px 24px;
+      padding: 0 20px;
+      height: 68px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
-    .logo {
+    .brand {
       display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      flex-direction: column;
+      line-height: 1.15;
+      cursor: pointer;
     }
-    .logo-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--inha-navy), var(--inha-blue));
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 0.9rem;
-      font-weight: 900;
-      box-shadow: 0 6px 14px rgba(0, 91, 172, 0.25);
-    }
-    .logo-text { display: flex; flex-direction: column; line-height: 1.15; }
-    .logo-text strong { font-size: 1rem; color: var(--inha-navy); }
-    .logo-text span { font-size: 0.72rem; font-weight: 600; color: var(--text-sub); }
+    .brand strong { font-size: 1rem; font-weight: 800; color: var(--primary-dark); letter-spacing: 0.02em; }
+    .brand span { font-size: 0.72rem; color: var(--muted); }
 
-    nav { display: flex; gap: 28px; align-items: center; }
-    nav a {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text-sub);
-      transition: color 0.15s ease;
-    }
-    nav a:hover { color: var(--inha-blue); }
-
-    .btn-my {
-      background: var(--inha-navy);
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
+    .gnb { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .gnb button {
+      background: none;
       border: none;
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #334155;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.15s ease;
     }
-    .btn-my:hover { background: var(--inha-blue); transform: translateY(-1px); }
+    .gnb button:hover, .gnb button.active {
+      background: #eef5fb;
+      color: var(--primary);
+    }
+    .gnb .my-btn {
+      background: var(--primary);
+      color: #fff;
+      margin-left: 4px;
+    }
+    .gnb .my-btn:hover, .gnb .my-btn.active {
+      background: var(--primary-dark);
+      color: #fff;
+    }
 
-    .menu-btn {
+    .hamburger {
       display: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
       padding: 6px 11px;
-      cursor: pointer;
       font-size: 1.1rem;
+      cursor: pointer;
     }
 
-    /* Hero Section */
-    .hero-wrap {
-      max-width: 1200px;
-      margin: 24px auto 0;
-      padding: 0 24px;
+    /* Layout */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .section { padding: 56px 0; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
     }
+    .kicker { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; }
+    .section-head h2 { font-size: 1.65rem; color: var(--primary-dark); }
+    .more-link {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* Hero (Original feel) */
     .hero {
-      position: relative;
-      overflow: hidden;
-      border
+      background: linear-gradient(120deg, #07365f 0%, #0b4f8a 65%, #0d6bb8 100%);
+      color: #fff;
+      padding: 76px 0;
+    }
+    .hero-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .hero-eyebrow { font-size: 0.8rem; letter-spacing: 0.1em; opacity: 0.85; margin-bottom: 12px; font-weight: 700; }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; margin-bottom: 14px; }
+    .hero p { font-size: 1.02rem; opacity: 0.92; max-width: 580px; margin-bottom: 26px; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hero-pager { font-size: 0.85rem; opacity: 0.8; font-weight: 700; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-white { background: #fff; color: var(--primary-dark); }
+    .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.6); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-soft { background: #e2e8f0; color: var(--text); }
+    .btn-sm { padding: 7px 13px; font-size: 0.82rem; }
+
+    /* Notice & Program */
+    .split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .list-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+    }
+    .list-row:last-child { border-bottom: none; }
+    .list-row:hover strong { color: var(--primary); }
+    .meta { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e6f2fb;
+      color: var(--primary);
+      margin-right: 6px;
+    }
+    .tag.open { background: #dcfce7; color: #166534; }
+    .tag.soon { background: #fef3c7; color: #92400e; }
+
+    /* Quick Service & Participation */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .card-num { font-size: 0.78rem; font-weight: 800; color: var(--accent); }
+    .card h3 { font-size: 1.06rem; margin-top: 4px; color: var(--primary-dark); }
+    .card p { font-size: 0.88rem; color: var(--muted); margin-top: 6px; }
+    .card-cta { font-size: 0.86rem; font-weight: 700; color: var(--primary); }
+
+    /* Banner Band */
+    .band {
+      background: #fff;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .band-quote {
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-top: 10px;
+    }
+
+    /* Subpage Header */
+    .sub-hero {
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 40px 0;
+    }
+    .breadcrumb { font-size: 0.82rem; opacity: 0.8; margin-bottom: 10px; }
+    .breadcrumb button { background: none; border: none; color: #fff; text-decoration: underline; cursor: pointer; }
+
+    /* Forms & Controls */
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .chip {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .input, .textarea, .select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      margin-bottom: 10px;
+    }
+    .poll-row {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: #fff;
+      cursor: pointer;
+    }
+    .bar { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .bar > div { height: 100%; background: var(--primary); }
+
+    /* Footer */
+    .site-footer {
+      background: #111827;
+      color: #cbd5e1;
+      padding: 36px 0;
+      margin-top: 64px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+    }
+    .top-btn {
+      background: #1f2937;
+      color: #fff;
+      border: 1px solid #374151;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      z-index: 100;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .split-2, .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .hamburger { display: inline-block; }
+      .gnb {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        padding: 14px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .gnb.open { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand" onclick="navigate('home')">
+      <strong>INHA CENTER FOR TEACHING &amp; LEARNING</strong>
+      <span>인하대학교 교수학습개발센터</span>
+    </div>
+    <button class="hamburger" id="menuBtn" aria-label="메뉴">☰</button>
+    <nav class="gnb" id="gnb">
+      <button data-route="about" onclick="navigate('about')">CTL 소개</button>
+      <button data-route="faculty" onclick="navigate('faculty')">교수지원</button>
+      <button data-route="learning" onclick="navigate('learning')">학습지원</button>
+      <button data-route="participation" onclick="navigate('participation')">학생 참여</button>
+      <button data-route="community" onclick="navigate('community')">커뮤니티</button>
+      <button data-route="news" onclick="navigate('news')">소식 및 안내</button>
+      <button class="my-btn" data-route="myctl" onclick="navigate('myctl')">MY CTL</button>
+    </nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <strong>INHA CTL</strong> · 인하대학교 교수학습개발센터
+      <div style="font-size:0.8rem;opacity:0.75;margin-top:4px;">본 홈페이지는 인하대학교 교수학습개발센터의 정보 제공 및 학생 참여를 위한 웹사이트입니다.</div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;">
+      <span>© INHA CTL. All Rights Reserved.</span>
+      <button class="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">TOP ↑</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const DB_KEY = "inha_ctl_db_v1";
+
+  const defaultDB = {
+    notices: [
+      { id: "n1", tag: "중요", date: "2026.12.28", title: "2026-2학기 학습공동체 팀 모집 안내", body: "3~5인 팀을 구성하여 신청할 수 있습니다. 활동 지원금과 우수 팀 시상이 제공됩니다." },
+      { id: "n2", tag: "안내", date: "2026.12.20", title: "기말고사 대비 1:1 학습 코칭 예약 오픈", body: "학습지원 > 1:1 학습 코칭 또는 MY CTL에서 신청 현황을 확인하세요." },
+      { id: "n3", tag: "행사", date: "2026.12.15", title: "AI 리터러시 & 리포트 작성법 특강", body: "생성형 AI 활용 가이드와 학술 인용 실습을 진행합니다." }
+    ],
+    programs: [
+      { id: "p1", status: "open", type: "학습공동체", title: "인하 스터디 메이트", period: "상시 모집 · 선착순", desc: "전공·교양 과목별 팀 학습을 지원하는 대표 프로그램입니다." },
+      { id: "p2", status: "open", type: "학습 코칭", title: "1:1 맞춤형 학습 코칭", period: "2026.12.20 ~ 2027.01.10", desc: "학습 습관 진단 후 주간 학습 계획 및 노트 전략을 수립합니다." },
+      { id: "p3", status: "soon", type: "학습 프로그램", title: "생성형 AI 활용 학습 워크숍", period: "2027.01.15 오픈 예정", desc: "프롬프트 설계, 자료 검증, 리포트 구조화 실습 과정입니다." }
+    ],
+    tips: [
+      { id: "t1", author: "컴공 23", title: "25분 집중 + 5분 백지 복습", body: "강의가 끝난 직후 핵심 키워드 3개를 적고 연결해 봅니다.", likes: 12 },
+      { id: "t2", author: "경영 24", title: "질문형 목차 노트", body: "소제목을 질문으로 바꾸고 답을 채우면 시험 범위가 선명해집니다.", likes: 9 }
+    ],
+    ideas: [
+      { id: "i1", author: "기계 22", title: "전공별 AI 활용 가이드북 발간", status: "검토중", votes: 15 },
+      { id: "i2", author: "국문 25", title: "시험기간 야간 학습 코칭 부스", status: "반영예정", votes: 21 }
+    ],
+    projects: [
+      { id: "pr1", title: "신입생 대학생활 적응 키트 제작", members: 6, desc: "수강신청·시간표·학습법 템플릿을 함께 기획합니다." },
+      { id: "pr2", title: "학생 주도 학습법 영상 아카이브", members: 4, desc: "짧은 숏폼 형태로 공부 루틴을 촬영·편집합니다." }
+    ],
+    resources: [
+      { id: "r1", title: "주간 학습 플래너 템플릿", category: "시간관리", downloads: 142 },
+      { id: "r2", title: "학술 리포트 개요 작성 시트", category: "글쓰기", downloads: 98 },
+      { id: "r3", title: "코넬 노트 복습 양식", category: "노트법", downloads: 215 }
+    ],
+    polls: [
+      { label: "AI 프롬프트 & 리포트 작성법", votes: 24 },
+      { label: "전공 시험 대비 암기·인출 전략", votes: 19 },
+      { label: "시간관리 및 번아웃 예방", votes: 12 }
+    ],
+    posts: [
+      { id: "b1", author: "전자 23", title: "학습공동체 첫 모임 후기", body: "기출을 같이 분석하니 놓쳤던 개념이 금방 잡혔습니다.", replies: ["응원합니다!", "어느 과목 팀인가요?"] }
+    ],
+    qna: [
+      { id: "q1", title: "1:1 학습 코칭은 휴학생도 신청 가능한가요?", question: "재학생만 가능한지 궁금합니다.", answer: "정규 재학생 기준이며, 세부 일정은 공지사항을 참고해 주세요." }
+    ],
+    my: {
+      applied: [],
+      projects: [],
+      quizResult: null,
+      votedIndex: null
+    }
+  };
+
+  function loadDB() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(DB_KEY));
+      return saved ? { ...defaultDB, ...saved, my: { ...defaultDB.my, ...(saved.my || {}) } } : structuredClone(defaultDB);
+    } catch {
+      return structuredClone(defaultDB);
+    }
+  }
+  let db = loadDB();
+  function saveDB() { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(window._t);
+    window._t = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  function parseRoute() {
+    const hash = location.hash.replace(/^#\/?/, "") || "home";
+    const [path, param] = hash.split("/");
+    return { path, param };
+  }
+
+  function navigate(route) {
+    location.hash = "#/" + route;
+    document.getElementById("gnb").classList.remove("open");
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  window.addEventListener("hashchange", render);
+  document.getElementById("menuBtn").onclick = () => document.getElementById("gnb").classList.toggle("open");
+
+  function setActiveNav(path) {
+    const map = {
+      about: "about", faculty: "faculty", learning: "learning", program: "learning",
+      participation: "participation", quiz: "participation", tips: "participation",
+      ideas: "participation", projects: "participation", resources: "participation", polls: "participation",
+      community: "community", qna: "community",
+      news: "news", notice: "news",
+      myctl: "myctl"
+    };
+    document.querySelectorAll(".gnb button").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.route === map[path]);
+    });
+  }
+
+  function subHeader(title, desc, parentLabel = "홈", parentRoute = "home") {
+    return `
+      <div class="sub-hero">
+        <div class="container">
+          <div class="breadcrumb">
+            <button onclick="navigate('home')">HOME</button> /
+            <button onclick="navigate('${parentRoute}')">${parentLabel}</button> / ${title}
+          </div>
+          <h1>${title}</h1>
+          <p style="opacity:0.88;margin-top:6px;">${desc}</p>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderHome() {
+    const openCount = db.programs.filter(p => p.status === "open").length;
+    return `
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-eyebrow">INHA UNIVERSITY · CTL</div>
+            <h1>배움의 가능성을<br>함께 만들어 갑니다.</h1>
+            <p>교수와 학생의 성장, 더 나은 대학 교육을 위한 시작.</p>
+            <div class="hero-actions">
+              <button class="btn btn-white" onclick="navigate('learning')">학습지원 알아보기</button>
+              <button class="btn btn-outline" onclick="navigate('about')">CTL 소개</button>
+            </div>
+          </div>
+          <div class="hero-pager">INHA CENTER FOR TEACHING &amp; LEARNING · 01 / 06</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container split-2">
+          <div class="box">
+            <div class="section-head" style="margin-bottom:10px;">
+              <div><div class="kicker">NOTICE</div><h2>공지사항</h2></div>
+              <button class="more-link" onclick="navigate('news')">전체 보기 +</button>
+            </div>
+            ${db.notices.map(n => `
+              <div class="list-row" onclick="navigate('notice/${n.id}')">
+                <div><span class="tag">${n.tag}</span><strong>${n.title}</strong></div>
+                <span class="meta">${n.date}</span>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="box">
+            <div class="section-head" style="margin-bottom:10px;">
+              <div><div class="kicker">PROGRAM</div><h2>프로그램 모집 (${openCount}건 진행중)</h2></div>
+              <button class="more-link" onclick="navigate('learning')">전체 보기 +</button>
+            </div>
+            ${db.programs.map(p => `
+              <div class="list-row" onclick="navigate('program/${p.id}')">
+                <div>
+                  <span class="tag ${p.status}">${p.status === "open" ? "모집중" : "예정"}</span>
+                  <strong>${p.title}</strong>
+                  <div class="meta" style="white-space:normal;">${p.period}</div>
+                </div>
+                <span class="meta">상세 →</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top:0;">
+        <div class="container">
+          <div class="section-head">
+            <div><div class="kicker">QUICK SERVICE</div><h2>원하는 서비스를 빠르게</h2></div>
+          </div>
+          <div class="grid-4">
+            <div class="card" onclick="navigate('learning')"><div><div class="card-num">01</div><h3>학습지원</h3><p>학생의 성장을 위한 학습 프로그램</p></div><div class="card-cta">↗</div></div>
+            <div class="card" onclick="navigate('faculty')"><div><div class="card-num">02</div><h3>교수지원</h3><p>교수자의 교육 역량 개발</p></div><div class="card-cta">↗</div></div>
+            <div class="card" onclick="navigate('learning')"><div><div class="card-num">03</div><h3>프로그램 안내</h3><p>다양한 교육 프로그램 살펴보기</p></div><div class="card-cta">↗</div></div>
+            <div class="card" onclick="navigate('qna')"><div><div class="card-num">04</div><h3>질문과 답변</h3><p>궁금한 내용을 확인하고 질문하기</p></div><div class="card-cta">↗</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top:0;">
+        <div class="container">
+          <div class="section-head">
+            <div><div class="kicker">STUDENT PARTICIPATION</div><h2>학생의 참여가 교육을 바꿉니다.</h2></div>
+          </div>
+          <div class="grid-3">
+            <div class="card" onclick="navigate('quiz')"><div><div class="card-num">01 · ◎</div><h3>나의 학습 유형 찾기</h3><p>나의 학습 습관을 돌아보고 학습 방식을 발견하세요.</p></div><div class="card-cta">시작하기 →</div></div>
+            <div class="card" onclick="navigate('tips')"><div><div class="card-num">02 · ✎</div><h3>학습법 공유</h3><p>나만의 공부 노하우를 다른 학생들과 나눠보세요.</p></div><div class="card-cta">공유하기 →</div></div>
+            <div class="card" onclick="navigate('ideas')"><div><div class="card-num">03 · ◇</div><h3>학생 아이디어 제안</h3><p>더 나은 교육 환경을 위한 의견을 제안하세요.</p></div><div class="card-cta">제안하기 →</div></div>
+            <div class="card" onclick="navigate('projects')"><div><div class="card-num">04 · ↗</div><h3>학생 참여 프로젝트</h3><p>학생들과 함께 새로운 교육 활동을 만들어 갑니다.</p></div><div class="card-cta">살펴보기 →</div></div>
+            <div class="card" onclick="navigate('resources')"><div><div class="card-num">05 · ▤</div><h3>학습 자료 공유</h3><p>학습에 유용한 자료와 템플릿을 만나보세요.</p></div><div class="card-cta">자료 보기 →</div></div>
+            <div class="card" onclick="navigate('polls')"><div><div class="card-num">06 · ◉</div><h3>학생 투표 및 설문</h3><p>학생들의 목소리로 교육의 변화를 만들어 보세요.</p></div><div class="card-cta">참여하기 →</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section band">
+        <div class="container">
+          <div class="kicker">ABOUT INHA CTL</div>
+          <h2 style="font-size:1.7rem;color:var(--primary-dark);margin-top:4px;">더 나은 배움을 위한 교육의 중심.</h2>
+          <p style="color:var(--muted);max-width:680px;margin-top:8px;">인하대학교 교수학습개발센터는 교수와 학생의 성장과 발전을 지원하며 대학 교육의 질을 높이기 위한 다양한 활동을 수행합니다.</p>
+          <div class="band-quote">INHA UNIVERSITY · Learning Beyond Limits</div>
+          <div style="margin-top:16px;"><button class="btn btn-primary" onclick="navigate('about')">센터 소개 →</button></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <div><div class="kicker">LEARNING SUPPORT</div><h2>학생의 성장을 지원합니다.</h2></div>
+            <button class="more-link" onclick="navigate('learning')">자세히 보기 +</button>
+          </div>
+          <div class="grid-3">
+            <div class="card" onclick="navigate('learning')"><div><div class="card-num">LEARNING PROGRAM</div><h3>학습 프로그램</h3><p>다양한 학습 역량 강화 활동</p></div><div class="card-cta">↗</div></div>
+            <div class="card" onclick="navigate('learning')"><div><div class="card-num">STUDY COMMUNITY</div><h3>학습공동체</h3><p>함께 배우고 성장하는 학습 경험</p></div><div class="card-cta">↗</div></div>
+            <div class="card" onclick="navigate('learning')"><div><div class="card-num">LEARNING COACHING</div><h3>학습 코칭</h3><p>효과적인 학습 방법 탐색</p></div><div class="card-cta">↗</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top:0;">
+        <div class="container">
+          <div class="section-head">
+            <div><div class="kicker">CTL COMMUNITY</div><h2>함께 나누는 배움</h2></div>
+            <button class="more-link" onclick="navigate('community')">커뮤니티 보기 +</button>
+          </div>
+          <div class="grid-2">
+            <div class="card" onclick="navigate('news')"><div><div class="card-num">OFFICIAL NEWS</div><h3>CTL 공식 소식</h3><p>센터의 주요 소식과 교육 프로그램을 확인하세요.</p></div><div class="card-cta">공식 소식 보기 →</div></div>
+            <div class="card" onclick="navigate('community')"><div><div class="card-num">STUDENT COMMUNITY</div><h3>학생 커뮤니티</h3><p>학생들의 학습 경험과 다양한 이야기를 나눠보세요.</p></div><div class="card-cta">학생 게시판 보기 →</div></div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function render() {
+    const { path, param } = parseRoute();
+    setActiveNav(path);
+    const app = document.getElementById("app");
+
+    if (path === "home") { app.innerHTML = renderHome(); return; }
+
+    if (path === "about") {
+      app.innerHTML = subHeader("CTL 소개", "인하대학교 교수학습개발센터 비전과 운영 체계") + `
+        <section class="section"><div class="container grid-3">
+          <div class="card"><div><div class="card-num">VISION</div><h3>교육 혁신 허브</h3><p>교수법 연구와 학생 주도 학습 생태계를 연결합니다.</p></div></div>
+          <div class="card"><div><div class="card-num">TEACHING</div><h3>교수 역량 지원</h3><p>강의 설계, 에듀테크, 수업 컨설팅을 제공합니다.</p></div></div>
+          <div class="card"><div><div class="card-num">LEARNING</div><h3>학습 역량 지원</h3><p>학습공동체, 1:1 코칭, 비교과 프로그램을 운영합니다.</p></div></div>
+        </div></section>`;
+      return;
+    }
+
+    if (path === "faculty") {
+      app.innerHTML = subHeader("교수지원", "교수자의 수업 설계 및 에듀테크 활용 지원") + `
+        <section class="section"><div class="container grid-3">
+          <div class="card" onclick="navigate('qna')"><div><div class="card-num">CONSULTING</div><h3>1:1 수업 컨설팅</h3><p>강의 평가 피드백 기반 맞춤형 수업 개선</p></div><div class="card-cta">문의하기 →</div></div>
+          <div class="card" onclick="navigate('news')"><div><div class="card-num">WORKSHOP</div><h3>교수법 세미나</h3><p>플립러닝, PBL, AI 활용 평가 워크숍</p></div><div class="card-cta">소식 보기 →</div></div>
+          <div class="card" onclick="navigate('resources')"><div><div class="card-num">KIT</div><h3>교안·루브릭 자료</h3><p>실라버스 및 과제 평가 기준 템플릿</p></div><div class="card-cta">자료 보기 →</div></div>
+        </div></section>`;
+      return;
+    }
+
+    if (path === "learning") {
+      const filter = window._progFilter || "all";
+      const list = db.programs.filter(p => filter === "all" || p.status === filter);
+      app.innerHTML = subHeader("학습지원 및 프로그램 모집", "원하는 프로그램을 선택해 신청하세요.") + `
+        <section class="section"><div class="container">
+          <div class="toolbar">
+            <button class="chip ${filter==="all"?"active":""}" onclick="window._progFilter='all';render()">전체</button>
+            <button class="chip ${filter==="open"?"active":""}" onclick="window._progFilter='open';render()">모집중</button>
+            <button class="chip ${filter==="soon"?"active":""}" onclick="window._progFilter='soon';render()">예정</button>
+          </div>
+          <div class="grid-3">
+            ${list.map(p => {
+              const applied = db.my.applied.includes(p.id);
+              return `
+                <div class="card" onclick="navigate('program/${p.id}')">
+                  <div>
+                    <span class="tag ${p.status}">${p.status==="open"?"모집중":"예정"}</span>
+                    <span class="meta">${p.type}</span>
+                    <h3>${p.title}</h3>
+                    <p>${p.desc}</p>
+                    <div class="meta" style="margin-top:8px;">${p.period}</div>
+                  </div>
+                  <div class="card-cta">${applied ? "신청 완료 (상세)" : "자세히 보기 →"}</div>
+                </div>`;
+            }).join("")}
+          </div>
+        </div></section>`;
+      return;
+    }
+
+    if (path === "program") {
+      const p = db.programs.find(x => x.id === param) || db.programs[0];
+      const applied = db.my.applied.includes(p.id);
+      app.innerHTML = subHeader(p.title, p.period, "학습지원", "learning") + `
+        <section class="section"><div class="container"><div class="box">
+          <span class="tag ${p.status}">${p.status==="open"?"모집중":"예정"}</span>
+          <p style="margin:14px 0 22px;">${p.desc}</p>
+          <button class="btn ${applied?"btn-soft":"btn-primary"}" ${p.status!=="open"?"disabled":""} onclick="toggleProgram('${p.id}')">
+            ${p.status!=="open"?"오픈 예정":applied?"신청 취소하기":"프로그램 신청하기"}
+          </button>
+          <button class="btn btn-soft" style="margin-left:8px;" onclick="navigate('myctl')">MY CTL에서 확인</button>
+        </div></div></section>`;
+      return;
+    }
+
+    if (path === "news" || path === "notice") {
+      if (path === "notice") {
+        const n = db.notices.find(x => x.id === param) || db.notices[0];
+        app.innerHTML = subHeader(n.title, n.date, "소식 및 안내", "news") + `
+          <section class="section"><div class="container"><div class="box">
+            <span class="tag">${n.tag}</span>
+            <p style="margin:16px 0 24px;">${n.body}</p>
+            <button class="btn btn-soft" onclick="navigate('news')">목록으로</button>
+          </div></div></section>`;
+        return;
+      }
+      app.innerHTML = subHeader("소식 및 안내", "CTL 공식 공지사항") + `
+        <section class="section"><div class="container"><div class="box">
+          ${db.notices.map(n => `
+            <div class="list-row" onclick="navigate('notice/${n.id}')">
+              <div><span class="tag">${n.tag}</span><strong>${n.title}</strong></div>
+              <span class="meta">${n.date} →</span>
+            </div>`).join("")}
+        </div></div></section>`;
+      return;
+    }
+
+    if (path === "participation") {
+      app.innerHTML = subHeader("학생 참여", "진단, 공유, 제안, 프로젝트, 자료, 투표") + `
+        <section class="section"><div class="container grid-3">
+          <div class="card" onclick="navigate('quiz')"><div><div class="card-num">01</div><h3>나의 학습 유형 찾기</h3><p>학습 습관 진단</p></div><div class="card-cta">이동 →</div></div>
+          <div class="card" onclick="navigate('tips')"><div><div class="card-num">02</div><h3>학습법 공유</h3><p>노하우 작성 및 추천</p></div><div class="card-cta">이동 →</div></div>
+          <div class="card" onclick="navigate('ideas')"><div><div class="card-num">03</div><h3>학생 아이디어 제안</h3><p>교육 개선 의견 등록</p></div><div class="card-cta">이동 →</div></div>
+          <div class="card" onclick="navigate('projects')"><div><div class="card-num">04</div><h3>학생 참여 프로젝트</h3><p>팀 프로젝트 참여</p></div><div class="card-cta">이동 →</div></div>
+          <div class="card" onclick="navigate('resources')"><div><div class="card-num">05</div><h3>학습 자료 공유</h3><p>템플릿 검색 및 다운로드</p></div><div class="card-cta">이동 →</div></div>
+          <div class="card" onclick="navigate('polls')"><div><div class="card-num">06</div><h3>학생 투표 및 설문</h3><p>워크숍 주제 투표</p></div><div class="card-cta">이동 →</div></div>
+        </div></section>`;
+      return;
+    }
+
+    if (path === "quiz") {
+      app.innerHTML = subHeader("나의 학습 유형 찾기", "2문항 진단으로 맞춤 전략을 확인하세요.", "학생 참여", "participation") + `
+        <section class="section"><div class="container"><div class="box" style="max-width:640px;">
+          <form onsubmit="submitQuiz(event)">
+            <label style="display:block;font-weight:700;margin-bottom:6px;">1. 가장 편한 학습 방식</label>
+            <select id="q1" class="select">
+              <option value="시각 구조화형">도식·표·마인드맵으로 정리</option>
+              <option value="실전 인출형">문제 풀이·백지 복습 위주</option>
+              <option value="협력 토론형">친구와 설명·토론하며 이해</option>
+            </select>
+            <label style="display:block;font-weight:700;margin-bottom:6px;">2. 시험 전 우선순위</label>
+            <select id="q2" class="select">
+              <option value="visual">전체 목차 정리</option>
+              <option value="practice">기출·예제 풀이</option>
+              <option value="social">스터디 범위 분담</option>
+            </select>
+            <button class="btn btn-primary" type="submit">진단 결과 저장</button>
+          </form>
+          ${db.my.quizResult ? `<div class="box" style="margin-top:18px;background:#eef5fb;"><strong>최근 진단 결과:</strong> ${db.my.quizResult}</div>` : ""}
+        </div></div></section>`;
+      return;
+    }
+
+    if (path === "tips") {
+      app.innerHTML = subHeader("학습법 공유", "나만의 공부 노하우를 나누고 추천해 보세요.", "학생 참여", "participation") + `
+        <section class="section"><div class="container split-2">
+          <div class="box">
+            <h3 style="margin-bottom:12px;">새 학습법 등록</h3>
+            <form onsubmit="addTip(event)">
+              <input id="tipAuthor" class="input" placeholder="작성자 (예: 산공 24)" required />
+              <input id="tipTitle" class="input" placeholder="제목" required />
+              <textarea id="tipBody" class="textarea" rows="3" placeholder="내용" required></textarea>
+              <button class="btn btn-primary" type="submit">등록하기</button>
+            </form>
+          </div>
+          <div class="grid-2" style="grid-template-columns:1fr;">
+            ${db.tips.map(t => `
+              <div class="card" onclick="likeTip('${t.id}')">
+                <div><div class="card-num">${t.author}</div><h3>${t.title}</h3><p>${t.body}</p></div>
+                <div class="card-cta">♥ 추천 ${t.likes}</div>
+              </div>`).join("")}
+          </div>
+        </div></section>`;
+      return;
+    }
+
+    if (path === "ideas") {
+      app.innerHTML = subHeader("학생 아이디어 제안", "더 나은 교육 환경을 위한 제안", "학생 참여", "participation") + `
+        <section class="section"><div class="container split-2">
+          <div class="box">
+            <h3 style="margin-bottom:12px;">아이디어 제안하기</h3>
+            <form onsubmit="addIdea(event)">
+              <input id="ideaAuthor" class="input" placeholder="작성자" required />
+              <input id="ideaTitle" class="input" placeholder="제안 제목" required />
+              <button class="btn btn-primary" type="submit">제안 제출</button>
+            </form>
+          </div>
+          <div class="box">
+            ${db.ideas.map(i => `
+              <div class="list-row" onclick="voteIdea('${i.id}')">
+                <div><span class="tag">${i.status}</span><strong>${i.title}</strong><div class="meta" style="white-space:normal;">${i.author}</div></div>
+                <span class="btn btn-soft btn-sm">▲ ${i.votes}</span>
+              </div>`).join("")}
+          </div>
+        </div></section>`;
+      return;
+    }
+
+    if (path === "projects") {
+      app.innerHTML = subHeader("학생 참여 프로젝트", "함께 만드는 교육 활동", "학생 참여", "participation") + `
+        <section class="section"><div class="container grid-2">
+          ${db.projects.map(pr => {
+            const joined = db.my.projects.includes(pr.id);
+            return `
+              <div class="card" onclick="toggleProject('${pr.id}')">
+                <div><div class="card-num">참여 인원 ${pr.members}명</div><h3>${pr.title}</h3><p>${pr.desc}</p></div>
+                <div class="card-cta">${joined ? "참여중 (클릭 시 취소)" : "참여 신청하기 →"}</div>
+              </div>`;
+          }).join("")}
+        </div></section>`;
+      return;
+    }
+
+    if (path === "resources") {
+      const q = (window._resQuery || "").toLowerCase();
+      const list = db.resources.filter(r => r.title.toLowerCase().includes(q) || r.category.toLowerCase().includes(q));
+      app.innerHTML = subHeader("학습 자료 공유", "템플릿 검색 및 다운로드", "학생 참여", "participation") + `
+        <section class="section"><div class="container">
+          <input class="input" style="max-width:360px;" placeholder="자료 검색 (예: 플래너, 노트)" value="${window._resQuery||""}" oninput="window._resQuery=this.value;render()" />
+          <div class="grid-3">
+            ${list.map(r => `
+              <div class="card" onclick="downloadRes('${r.id}')">
+                <div><span class="tag">${r.category}</span><h3>${r.title}</h3><p>다운로드 ${r.downloads}회</p></div>
+                <div class="card-cta">템플릿 받기 ↓</div>
+              </div>`).join("")}
+          </div>
+        </div></section>`;
+      return;
+    }
+
+    if (path === "polls") {
+      const total = db.polls.reduce((s, o) => s + o.votes, 0) || 1;
+      app.innerHTML = subHeader("학생 투표 및 설문", "다음 학기 CTL 워크숍 주제 투표", "학생 참여", "participation") + `
+        <section class="section"><div class="container"><div class="box" style="max-width:680px;">
+          ${db.polls.map((o, i) => {
+            const pct = Math.round((o.votes / total) * 100);
+            const mine = db.my.votedIndex === i;
+            return `
+              <div class="poll-row" onclick="castVote(${i})">
+                <div style="display:flex;justify-content:space-between;font-weight:700;">
+                  <span>${o.label} ${mine ? '<span class="tag">내 선택</span>' : ""}</span>
+                  <span>${o.votes}표 (${pct}%)</span>
+                </div>
+                <div class="bar"><div style="width:${pct}%"></div></div>
+              </div>`;
+          }).join("")}
+        </div></div></section>`;
+      return;
+    }
+
+    if (path === "community") {
+      app.innerHTML = subHeader("학생 커뮤니티", "학습 경험과 이야기를 나누는 게시판") + `
+        <section class="section"><div class="container split-2">
+          <div class="box">
+            <h3 style="margin-bottom:12px;">게시글 작성</h3>
+            <form onsubmit="addPost(event)">
+              <input id="postAuthor" class="input" placeholder="작성자" required />
+              <input id="postTitle" class="input" placeholder="제목" required />
+              <textarea id="postBody" class="textarea" rows="3" placeholder="내용" required></textarea>
+              <button class="btn btn-primary" type="submit">등록하기</button>
+            </form>
+          </div>
+          <div class="box">
+            ${db.posts.map(p => `
+              <div style="padding:14px 0;border-bottom:1px solid var(--line);">
+                <strong>${p.title}</strong> <span class="meta">· ${p.author}</span>
+                <p style="color:var(--muted);margin:6px 0;">${p.body}</p>
+                <div class="meta" style="white-space:normal;">댓글 ${p.replies.length}개: ${p.replies.join(" / ") || "없음"}</div>
+              </div>`).join("")}
+          </div>
+        </div></section>`;
+      return;
+    }
+
+    if (path === "qna") {
+      app.innerHTML = subHeader("질문과 답변", "CTL 이용 안내 FAQ 및 질문 등록") + `
+        <section class="section"><div class="container split-2">
+          <div class="box">
+            <h3 style="margin-bottom:12px;">질문하기</h3>
+            <form onsubmit="addQna(event)">
+              <input id="qnaTitle" class="input" placeholder="질문 제목" required />
+              <textarea id="qnaBody" class="textarea" rows="3" placeholder="궁금한 점" required></textarea>
+              <button class="btn btn-primary" type="submit">질문 등록</button>
+            </form>
+          </div>
+          <div class="box">
+            ${db.qna.map(q => `
+              <div style="padding:14px 0;border-bottom:1px solid var(--line);">
+                <strong>Q. ${q.title}</strong>
+                <p style="color:var(--muted);margin:4px 0;">${q.question}</p>
+                <div style="font-size:0.88rem;color:var(--primary);font-weight:600;">A. ${q.answer}</div>
+              </div>`).join("")}
+          </div>
+        </div></section>`;
+      return;
+    }
+
+    if (path === "myctl") {
+      const appliedList = db.programs.filter(p => db.my.applied.includes(p.id));
+      const projectList = db.projects.filter(pr => db.my.projects.includes(pr.id));
+      app.innerHTML = subHeader("MY CTL", "내 신청 내역, 진단 결과 및 활동 기록") + `
+        <section class="section"><div class="container grid-2">
+          <div class="box">
+            <h3 style="margin-bottom:10px;">신청한 프로그램 (${appliedList.length})</h3>
+            ${appliedList.length ? appliedList.map(p => `<div class="list-row" onclick="navigate('program/${p.id}')"><strong>${p.title}</strong><span class="meta">${p.period}</span></div>`).join("") : '<p class="meta">신청한 프로그램이 없습니다.</p>'}
+          </div>
+          <div class="box">
+            <h3 style="margin-bottom:10px;">참여 프로젝트 (${projectList.length})</h3>
+            ${projectList.length ? projectList.map(pr => `<div class="list-row" onclick="navigate('projects')"><strong>${pr.title}</strong><span class="meta">참여중</span></div>`).join("") : '<p class="meta">참여 중인 프로젝트가 없습니다.</p>'}
+          </div>
+          <div class="box">
+            <h3 style="margin-bottom:10px;">학습 유형 진단 결과</h3>
+            <p>${db.my.quizResult || "아직 진단을 완료하지 않았습니다."}</p>
+            <button class="btn btn-soft btn-sm" style="margin-top:10px;" onclick="navigate('quiz')">진단하러 가기</button>
+          </div>
+          <div class="box">
+            <h3 style="margin-bottom:10px;">투표 참여 여부</h3>
+            <p>${db.my.votedIndex !== null ? `선택 항목: ${db.polls[db.my.votedIndex]?.label}` : "아직 투표하지 않았습니다."}</p>
+            <button class="btn btn-soft btn-sm" style="margin-top:10px;" onclick="resetAll()">로컬 데이터 초기화</button>
+          </div>
+        </div></section>`;
+    }
+  }
+
+  function toggleProgram(id) {
+    db.my.applied = db.my.applied.includes(id) ? db.my.applied.filter(x => x !== id) : [...db.my.applied, id];
+    saveDB(); showToast("신청 상태가 저장되었습니다."); render();
+  }
+  function submitQuiz(e) {
+    e.preventDefault();
+    db.my.quizResult = `${document.getElementById("q1").value} (${document.getElementById("q2").value})`;
+    saveDB(); showToast("진단 결과가 저장되었습니다."); render();
+  }
+  function addTip(e) {
+    e.preventDefault();
+    db.tips.unshift({ id: "t" + Date.now(), author: tipAuthor.value.trim(), title: tipTitle.value.trim(), body: tipBody.value.trim(), likes: 0 });
+    saveDB(); showToast("학습법이 등록되었습니다."); render();
+  }
+  function likeTip(id) {
+    const t = db.tips.find(x => x.id === id);
+    if (t) { t.likes += 1; saveDB(); showToast("추천을 반영했습니다."); render(); }
+  }
+  function addIdea(e) {
+    e.preventDefault();
+    db.ideas.unshift({ id: "i" + Date.now(), author: ideaAuthor.value.trim(), title: ideaTitle.value.trim(), status: "접수됨", votes: 1 });
+    saveDB(); showToast("아이디어가 접수되었습니다."); render();
+  }
+  function voteIdea(id) {
+    const i = db.ideas.find(x => x.id === id);
+    if (i) { i.votes += 1; saveDB(); showToast("공감표가 반영되었습니다."); render(); }
+  }
+  function toggleProject(id) {
+    db.my.projects = db.my.projects.includes(id) ? db.my.projects.filter(x => x !== id) : [...db.my.projects, id];
+    saveDB(); showToast("프로젝트 참여 상태가 업데이트되었습니다."); render();
+  }
+  function downloadRes(id) {
+    const r = db.resources.find(x => x.id === id);
+    if (!r) return;
+    r.downloads += 1;
+    const blob = new Blob([`${r.title} (${r.category})\nINHA CTL 학습 템플릿`], { type: "text/plain;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${r.title}.txt`;
+    a.click();
+    saveDB(); showToast("템플릿을 다운로드했습니다."); render();
+  }
+  function castVote(index) {
+    if (db.my.votedIndex !== null) { showToast("이미 투표에 참여하셨습니다."); return; }
+    db.polls[index].votes += 1;
+    db.my.votedIndex = index;
+    saveDB(); showToast("투표가 반영되었습니다."); render();
+  }
+  function addPost(e) {
+    e.preventDefault();
+    db.posts.unshift({ id: "b" + Date.now(), author: postAuthor.value.trim(), title: postTitle.value.trim(), body: postBody.value.trim(), replies: [] });
+    saveDB(); showToast("게시글이 등록되었습니다."); render();
+  }
+  function addQna(e) {
+    e.preventDefault();
+    db.qna.unshift({ id: "q" + Date.now(), title: qnaTitle.value.trim(), question: qnaBody.value.trim(), answer: "담당자 확인 후 답변이 등록될 예정입니다." });
+    saveDB(); showToast("질문이 등록되었습니다."); render();
+  }
+  function resetAll() {
+    localStorage.removeItem(DB_KEY);
+    db = loadDB();
+    showToast("초기화되었습니다.");
+    render();
+  }
+
+  render();
+</script>
+</body>
+</html>
